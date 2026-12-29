@@ -11,6 +11,7 @@
     <img src="https://img.shields.io/badge/Muse%20%E4%B8%93%E5%8C%BA-377%20%E6%9D%A1%20%C2%B7%2014%20%E6%96%B9%E5%90%91-4fbf6a?style=flat-square&labelColor=111110" alt="Muse 专区 377 条">
     <img src="https://img.shields.io/badge/Taxonomy-15%20%E5%A4%A7%E7%B1%BB%20%C2%B7%2079%20%E6%A8%A1%E5%9E%8B-383834?style=flat-square&labelColor=111110" alt="15 大类 · 79 模型">
     <img src="https://img.shields.io/badge/Status-%E6%8C%81%E7%BB%AD%E6%9B%B4%E6%96%B0-383834?style=flat-square&labelColor=111110" alt="持续更新">
+    <a href="https://linux.do"><img src="https://img.shields.io/badge/LINUX%20DO-%E5%BC%80%E6%BA%90%E7%A4%BE%E5%8C%BA-F5B041.svg?style=flat-square&labelColor=111110" alt="LINUX DO" /></a>
   </p>
   <p>
     <a href="https://lukaizj.github.io/video-prompt-hub/">

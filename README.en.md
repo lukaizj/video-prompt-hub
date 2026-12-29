@@ -11,6 +11,7 @@
     <img src="https://img.shields.io/badge/Muse%20Studio-377%20Prompts%20%C2%B7%2014%20Tracks-4fbf6a?style=flat-square&labelColor=111110" alt="Muse Studio 377">
     <img src="https://img.shields.io/badge/Taxonomy-15%20Categories%20%C2%B7%2079%20Models-383834?style=flat-square&labelColor=111110" alt="15 Categories · 79 Models">
     <img src="https://img.shields.io/badge/Status-Continuously%20Updated-383834?style=flat-square&labelColor=111110" alt="Continuously Updated">
+    <a href="https://linux.do"><img src="https://img.shields.io/badge/LINUX%20DO-Community-F5B041.svg?style=flat-square&labelColor=111110" alt="LINUX DO" /></a>
   </p>
   <p>
     <a href="https://lukaizj.github.io/video-prompt-hub/">
