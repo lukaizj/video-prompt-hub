@@ -1,0 +1,23 @@
+{
+  "updatedAt": "2026-12-29",
+  "collections": [
+    {
+      "name": "精选原库",
+      "slug": "featured",
+      "desc": "编辑逐条整理的首发精选，入门优先看这一组。",
+      "count": 48
+    },
+    {
+      "name": "Muse 专题",
+      "slug": "muse",
+      "desc": "Muse Video 全量专题，按 9 个方向整理。",
+      "count": 329
+    },
+    {
+      "name": "视频案例库",
+      "slug": "cases",
+      "desc": "多模型视频案例与完整提示词，按内容分类整理。",
+      "count": 5902
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+[
+  {
+    "name": "电影叙事",
+    "slug": "cine",
+    "en": "Cinematic",
+    "glyph": "影",
+    "blurb": "类型片氛围与电影镜头语言",
+    "palette": [
+      "#5b1f33",
+      "#140b10"
+    ],
+    "accent": "#ff9c7a",
+    "count": 1199
+  },
+  {
+    "name": "动作特效",
+    "slug": "action",
+    "en": "Action & VFX",
+    "glyph": "动",
+    "blurb": "打斗、追逐、爆炸与高能特效",
+    "palette": [
+      "#6a2b1e",
+      "#180b08"
+    ],
+    "accent": "#ffb07a",
+    "count": 937
+  },
+  {
+    "name": "人像时尚",
+    "slug": "port",
+    "en": "Portrait & Fashion",
+    "glyph": "像",
+    "blurb": "人像写真与时尚大片",
+    "palette": [
+      "#8c5a49",
+      "#1c1210"
+    ],
+    "accent": "#ffd0b5",
+    "count": 117
+  },
+  {
+    "name": "产品广告",
+    "slug": "prod",
+    "en": "Product & Commercial",
+    "glyph": "物",
+    "blurb": "产品特写与商业广告",
+    "palette": [
+      "#1b4a66",
+      "#0b141c"
+    ],
+    "accent": "#8fd9ff",
+    "count": 518
+  },
+  {
+    "name": "自然风光",
+    "slug": "nature",
+    "en": "Nature",
+    "glyph": "野",
+    "blurb": "山川湖海、动物与自然纪录",
+    "palette": [
+      "#1e523b",
+      "#09130d"
+    ],
+    "accent": "#9de7b4",
+    "count": 747
+  },
+  {
+    "name": "城市建筑",
+    "slug": "city",
+    "en": "City & Architecture",
+    "glyph": "城",
+    "blurb": "城市街景与建筑空间",
+    "palette": [
+      "#363d77",
+      "#0e0f22"
+    ],
+    "accent": "#b6b3ff",
+    "count": 26
+  },
+  {
+    "name": "动漫幻想",
+    "slug": "fant",
+    "en": "Anime & Fantasy",
+    "glyph": "幻",
+    "blurb": "动画风格与奇幻世界",
+    "palette": [
+      "#5c3577",
+      "#170f24"
+    ],
+    "accent": "#f1b0ff",
+    "count": 225
+  },
+  {
+    "name": "抽象动效",
+    "slug": "abs",
+    "en": "Abstract & Motion",
+    "glyph": "抽",
+    "blurb": "抽象视觉与动态图形",
+    "palette": [
+      "#5e5a1e",
+      "#13130a"
+    ],
+    "accent": "#f5df7d",
+    "count": 340
+  },
+  {
+    "name": "生活 Vlog",
+    "slug": "life",
+    "en": "Life & Vlog",
+    "glyph": "活",
+    "blurb": "日常记录与第一视角",
+    "palette": [
+      "#6b5225",
+      "#171107"
+    ],
+    "accent": "#ffd68a",
+    "count": 502
+  },
+  {
+    "name": "口播讲解",
+    "slug": "talk",
+    "en": "Talking & Explainer",
+    "glyph": "说",
+    "blurb": "口播、对话、采访与知识讲解",
+    "palette": [
+      "#2e4a5f",
+      "#0c151d"
+    ],
+    "accent": "#8ac7e8",
+    "count": 521
+  },
+  {
+    "name": "音乐舞蹈",
+    "slug": "music",
+    "en": "Music & Dance",
+    "glyph": "乐",
+    "blurb": "音乐短片、舞蹈与卡点",
+    "palette": [
+      "#5b2e6b",
+      "#170d1c"
+    ],
+    "accent": "#e0a7ff",
+    "count": 313
+  },
+  {
+    "name": "历史纪实",
+    "slug": "doc",
+    "en": "History & Documentary",
+    "glyph": "史",
+    "blurb": "历史、纪录与纪实影像",
+    "palette": [
+      "#4a3c2a",
+      "#14100a"
+    ],
+    "accent": "#e7c78c",
+    "count": 182
+  },
+  {
+    "name": "游戏角色",
+    "slug": "game",
+    "en": "Game & Character",
+    "glyph": "游",
+    "blurb": "游戏、角色与世界观设定",
+    "palette": [
+      "#2f4a2c",
+      "#0d140b"
+    ],
+    "accent": "#a7e08f",
+    "count": 229
+  },
+  {
+    "name": "创意社交",
+    "slug": "social",
+    "en": "Viral & Social",
+    "glyph": "梗",
+    "blurb": "爆款、搞笑与创意特效",
+    "palette": [
+      "#6d2c5a",
+      "#180b14"
+    ],
+    "accent": "#ff9ed0",
+    "count": 319
+  },
+  {
+    "name": "视频编辑",
+    "slug": "edit",
+    "en": "Editing & Remix",
+    "glyph": "剪",
+    "blurb": "转场、剪辑与改编",
+    "palette": [
+      "#3a3c55",
+      "#10111c"
+    ],
+    "accent": "#a7b4ff",
+    "count": 104
+  }
+]

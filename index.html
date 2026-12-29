@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <script>window.location.replace('./site/index.html' + window.location.search + window.location.hash);</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111110">
+  <meta http-equiv="refresh" content="0; url=./site/index.html">
+  <title>Video Prompt Hub · 奇点造物所</title>
+  <link rel="icon" href="./assets/singularity-mark.png" type="image/png">
+  <style>
+    :root {
+      --paper: #111110;
+      --lift: #161615;
+      --line: #2a2a28;
+      --line-2: #3d3d3b;
+      --fg: #ececea;
+      --fg-3: #8a8a86;
+      --led-on: #4fbf6a;
+      --sans: 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--paper);
+      color: var(--fg);
+      color-scheme: dark;
+      font-family: var(--sans);
+      overflow: hidden;
+    }
+    body {
+      display: grid;
+      place-items: center;
+      background-image: radial-gradient(circle, #222220 1px, transparent 1.35px);
+      background-size: 16px 16px;
+    }
+    .gate {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 36px 44px;
+      border-radius: 16px;
+      background: var(--lift);
+      border: 1px dotted var(--line-2);
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.72);
+    }
+    .orbit {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .orbit::before,
+    .orbit::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(236, 236, 234, 0.16);
+    }
+    .orbit::before {
+      inset: 0;
+      border-top-color: var(--led-on);
+      animation: spin 2.4s linear infinite;
+    }
+    .orbit::after {
+      inset: 10px;
+      border-bottom-color: rgba(236, 236, 234, 0.55);
+      animation: spin 3.8s linear infinite reverse;
+    }
+    .orbit img {
+      width: 38px;
+      height: 40px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .gate h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .gate p {
+      margin: 0;
+      color: var(--fg-3);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .gate a {
+      margin-top: 4px;
+      padding: 8px 16px;
+      border-radius: 6px;
+      background: var(--fg);
+      color: #131313;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .orbit::before, .orbit::after { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="gate">
+    <div class="orbit">
+      <img src="./assets/singularity-mark.png" alt="奇点造物所" width="38" height="40">
+    </div>
+    <h1>Video Prompt Hub</h1>
+    <p>奇点造物所 // SINGULARITY ARCHIVE</p>
+    <a href="./site/index.html">进入视频提示词档案 →</a>
+  </div>
+</body>
+</html>

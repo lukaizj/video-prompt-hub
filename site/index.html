@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video Prompt Hub · 奇点造物所</title>
+  <meta name="description" content="奇点造物所 Video Prompt Hub：6,279 条带真实画面的视频提示词画廊，独立 Muse 专区、15 大内容分类、79 个视频模型、3 秒随机翻牌与一键复制。">
+  <meta name="theme-color" content="#111110">
+  <link rel="icon" href="../assets/singularity-mark.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#gallery">跳到视频画面画廊</a>
+
+  <div class="app-shell">
+    <!-- ============ LEFT FIXED SIDEBAR (Clear Single-Source Navigation) ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="主索引导航">
+      <div class="sidebar__head">
+        <a class="brand" href="./index.html" aria-label="奇点造物所 Video Prompt Hub 首页">
+          <img src="../assets/singularity-mark.png" alt="奇点造物所" width="32" height="34" class="brand__logo">
+          <span class="brand__text">
+            <strong>奇点造物所</strong>
+            <small>VIDEO PROMPT HUB</small>
+          </span>
+        </a>
+        <button type="button" class="icon-btn sidebar__close" id="sidebarCloseBtn" aria-label="关闭侧栏">✕</button>
+      </div>
+
+      <div class="sidebar__scroll">
+        <div class="nav-group">
+          <div class="nav-group__label"><span>频道视图</span><span>VIEWS</span></div>
+          <nav class="nav-list" id="viewNav" aria-label="频道视图"></nav>
+        </div>
+
+        <div class="ruler sidebar__ruler" aria-hidden="true"></div>
+
+        <div class="nav-group">
+          <div class="nav-group__label"><span>内容分类</span><span>15</span></div>
+          <nav class="nav-list" id="catNav" aria-label="按内容分类筛选"></nav>
+        </div>
+
+        <div class="ruler sidebar__ruler" aria-hidden="true"></div>
+
+        <div class="nav-group">
+          <div class="nav-group__label"><span>专题合集</span><span>CURATED</span></div>
+          <nav class="nav-list" id="curatedNav" aria-label="专题合集"></nav>
+        </div>
+      </div>
+
+      <div class="sidebar__foot">
+        <a class="side-promo" href="https://lukaizj.github.io/prompt-gallery/" target="_blank" rel="noopener noreferrer">
+          <span class="side-promo__top">
+            <span class="led-dot" aria-hidden="true"></span>
+            <strong>在线画廊 · Prompt Gallery</strong>
+            <span class="arrow-accent" aria-hidden="true">↗</span>
+          </span>
+          <small>27,036 张 AI 图像与参考图配对</small>
+        </a>
+        <button type="button" class="side-contact" data-open-contact="1">
+          <span>公众号 / 加主理人微信</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+    <!-- ============ RIGHT MAIN GALLERY STAGE ============ -->
+    <div class="main-stage">
+      <!-- Compact 1-Row Masthead -->
+      <header class="masthead">
+        <div class="masthead__left">
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="打开分类导航">☰</button>
+          <div class="masthead__titles">
+            <div class="masthead__kicker">
+              <span class="led-dot" aria-hidden="true"></span>
+              <span class="mono-label" id="viewKicker">01 // SINGULARITY VIDEO ARCHIVE</span>
+              <span class="masthead__count" id="viewCount">6,279 SHOTS</span>
+            </div>
+            <div class="masthead__title-row">
+              <h1 id="viewTitle">全部画面 <em>Gallery</em></h1>
+            </div>
+            <p class="masthead__sub" id="viewDesc">6,279 条带真实画面的视频提示词，按原片画幅自然排布，悬停一键复制、点击看完整分镜。</p>
+          </div>
+        </div>
+
+        <div class="masthead__actions">
+          <a class="btn btn--ghost btn--sm masthead__gallery-link" href="https://lukaizj.github.io/prompt-gallery/" target="_blank" rel="noopener noreferrer" title="姐妹站：27,036 张 AI 图像参考画廊">
+            <span>在线画廊</span>
+            <span class="arrow-accent" aria-hidden="true">↗</span>
+          </a>
+          <button type="button" class="btn btn--ghost btn--sm" id="openFormulaBtn" title="查看 7 段视频提示词公式与避坑指南">
+            <span>写作公式</span>
+          </button>
+          <button type="button" class="btn btn--primary btn--sm" id="headerFlipBtn" title="3 秒单卡聚光灯随机翻牌 (快捷键 R)">
+            <span>随机翻牌</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </header>
+      <div class="ruler masthead__ruler" aria-hidden="true"></div>
+
+      <!-- Single Sticky Search & Filter Bar (Clean, Never Stacked) -->
+      <div class="toolbar" id="toolbar">
+        <div class="toolbar__row">
+          <label class="search-box" for="searchInput">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <input id="searchInput" type="search" placeholder="搜索场景、运镜、模型、英文词…（按 / 聚焦，支持中英同义词）" autocomplete="off" spellcheck="false">
+            <button type="button" class="search-clear" id="searchClearBtn" hidden aria-label="清空搜索">✕</button>
+            <kbd id="searchKbd">/</kbd>
+          </label>
+
+          <div class="toolbar__controls">
+            <div class="select-wrap">
+              <select id="aspectSelect" aria-label="按标准画幅筛选"></select>
+              <span class="select-caret" aria-hidden="true">▾</span>
+            </div>
+            <div class="select-wrap">
+              <select id="modelSelect" aria-label="按适用模型筛选"></select>
+              <span class="select-caret" aria-hidden="true">▾</span>
+            </div>
+            <div class="select-wrap">
+              <select id="sortSelect" aria-label="排序方式">
+                <option value="random">随机漫游</option>
+                <option value="curated">实拍顺序</option>
+                <option value="duration-asc">时长 短→长</option>
+                <option value="duration-desc">时长 长→短</option>
+              </select>
+              <span class="select-caret" aria-hidden="true">▾</span>
+            </div>
+            <button type="button" class="btn btn--secondary btn--sm" id="shuffleBtn" title="换一批全新画面">
+              <span aria-hidden="true">↻</span>
+              <span>换一批</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Contextual Sub-bar: ONLY visible for Muse / Ref / Favorites -->
+        <div class="subbar" id="subbar" hidden></div>
+      </div>
+
+      <!-- Compact Status Strip -->
+      <div class="status-strip">
+        <div class="status-strip__left" role="status" aria-live="polite">
+          <strong id="resultSummary">共 6,279 条</strong>
+          <span id="resultDetail"></span>
+          <button type="button" class="reset-chip" id="resetFiltersBtn" hidden>✕ 重置筛选</button>
+        </div>
+        <div class="status-strip__right">
+          <span id="shardHint">按 <kbd>/</kbd> 搜索 · 按 <kbd>R</kbd> 3 秒随机翻牌</span>
+        </div>
+      </div>
+
+      <!-- True Natural-Aspect Masonry Waterfall Gallery -->
+      <main id="gallery" class="gallery-wrap">
+        <div class="masonry" id="masonryGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-state__dots" id="emptyDots" aria-hidden="true"></div>
+          <h2 id="emptyTitle">这一页没有找到匹配镜头</h2>
+          <p id="emptyDesc">试试放宽筛选条件，或者直接来一次 3 秒随机翻牌找灵感。</p>
+          <div class="empty-state__actions">
+            <button type="button" class="btn btn--primary btn--sm" id="emptyResetBtn">重置筛选</button>
+            <button type="button" class="btn btn--secondary btn--sm" id="emptyFlipBtn">3 秒随机翻牌</button>
+          </div>
+        </div>
+
+        <div class="load-more" id="loadMoreWrap">
+          <button type="button" class="btn btn--secondary btn--sm" id="loadMoreBtn">
+            <span id="loadMoreLabel">再加载 36 条</span>
+            <span aria-hidden="true">↓</span>
+          </button>
+          <span class="load-more__meta" id="loadMoreMeta"></span>
+        </div>
+        <div id="infiniteSentinel" aria-hidden="true"></div>
+      </main>
+
+      <!-- Minimal Darkroom Footer -->
+      <footer class="stage-footer">
+        <div class="ruler" aria-hidden="true"></div>
+        <div class="stage-footer__row">
+          <div class="stage-footer__left">
+            <img src="../assets/singularity-mark.png" alt="" width="18" height="19" class="footer-logo">
+            <span>© 2026 奇点造物所 · VIDEO PROMPT HUB</span>
+            <span class="sep">·</span>
+            <span id="footerMeta">6,279 SHOTS · 377 MUSE · 79 MODELS</span>
+          </div>
+          <div class="stage-footer__right">
+            <a href="https://lukaizj.github.io/prompt-gallery/" target="_blank" rel="noopener noreferrer">在线画廊 <span class="arrow-accent">↗</span></a>
+            <span class="sep">·</span>
+            <a href="https://github.com/lukaizj/video-prompt-hub" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow-accent">↗</span></a>
+            <span class="sep">·</span>
+            <button type="button" class="footer-link-btn" data-open-contact="1">交流 / 赞赏</button>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <button type="button" class="totop" id="toTopBtn" aria-label="回到顶部">↑</button>
+
+  <!-- ============ SPLIT DARKROOM DETAIL MODAL (Uncropped Media + Ref Compare + 3s Flip) ============ -->
+  <dialog class="detail-modal" id="detailModal" aria-labelledby="detailTitle">
+    <div class="detail-modal__panel">
+      <!-- Left Stage: Full Uncropped Visual + Reference Image Switcher + Similar Thumbnails -->
+      <div class="detail-modal__stage" id="detailStage">
+        <div class="detail-roll-badge" id="detailRollBadge" hidden>
+          <span class="led-dot is-pulsing" id="detailRollLed" aria-hidden="true"></span>
+          <span id="detailRollText">3 秒随机翻牌中…</span>
+        </div>
+
+        <div class="detail-stage__viewport" id="detailViewport">
+          <img id="detailMainImg" alt="" decoding="async">
+          <span class="detail-stage__tag" id="detailStageTag">封面画面</span>
+        </div>
+
+        <div class="detail-stage__strip" id="detailThumbs" hidden></div>
+
+        <div class="detail-ref-bar" id="detailRefBar"></div>
+
+        <div class="detail-similar" id="detailSimilarWrap" hidden>
+          <div class="detail-similar__head">
+            <span class="mono-label">SIMILAR // 相似镜头</span>
+          </div>
+          <div class="detail-similar__grid" id="detailSimilarGrid"></div>
+        </div>
+      </div>
+
+      <!-- Right Inspector -->
+      <div class="detail-modal__inspector">
+        <div class="detail-modal__bar">
+          <div class="detail-modal__bar-left">
+            <span class="mono-label" id="detailCodeLabel">SHOT 0001</span>
+            <span class="detail-modal__pos" id="detailIndex"></span>
+          </div>
+          <button type="button" class="icon-btn" id="detailCloseBtn" aria-label="关闭详情">✕</button>
+        </div>
+
+        <div class="detail-modal__id-row">
+          <div class="detail-modal__dots" id="detailDots" aria-hidden="true"></div>
+          <div class="detail-modal__badges" id="detailBadges"></div>
+        </div>
+
+        <div class="ruler" aria-hidden="true"></div>
+
+        <div class="detail-modal__scroll" id="detailScroll">
+          <header class="detail-heading">
+            <h2 id="detailTitle"></h2>
+            <p class="detail-subtitle" id="detailSubtitle"></p>
+            <div class="detail-pills" id="detailPills"></div>
+          </header>
+
+          <div class="detail-loading" id="detailLoading" hidden>
+            <span class="led-dot is-pulsing"></span>
+            <span>正在加载完整提示词分片…</span>
+          </div>
+
+          <section class="detail-block" id="detailZhBlock" hidden>
+            <div class="detail-block__head">
+              <span class="mono-label">ZH // 中文提示词</span>
+              <button type="button" class="mini-btn" data-copy-part="zh">复制中文</button>
+            </div>
+            <p class="prompt-zh" id="detailPromptZh"></p>
+          </section>
+
+          <section class="detail-block" id="detailEnBlock" hidden>
+            <div class="detail-block__head">
+              <span class="mono-label">EN // ENGLISH PROMPT</span>
+              <button type="button" class="mini-btn" data-copy-part="en">复制英文</button>
+            </div>
+            <pre class="prompt-en" id="detailPromptEn"></pre>
+          </section>
+
+          <section class="detail-block" id="detailNegBlock" hidden>
+            <div class="detail-block__head">
+              <span class="mono-label">NEG // 负面提示词</span>
+              <button type="button" class="mini-btn" data-copy-part="neg">复制</button>
+            </div>
+            <p class="prompt-neg" id="detailNegative"></p>
+          </section>
+
+          <section class="detail-facts" id="detailFacts" hidden>
+            <div class="fact" id="factCameraWrap"><span>CAMERA // 运镜</span><strong id="detailCamera"></strong></div>
+            <div class="fact" id="factLightingWrap"><span>LIGHTING // 光影</span><strong id="detailLighting"></strong></div>
+            <div class="fact" id="factAudioWrap"><span>AUDIO // 声音</span><strong id="detailAudio"></strong></div>
+            <div class="fact" id="factDurWrap"><span>SPEC // 时长画幅</span><strong id="detailDur"></strong></div>
+          </section>
+
+          <section class="detail-note" id="detailNoteWrap" hidden>
+            <span class="mono-label">DIRECTOR'S NOTE // 导演笔记</span>
+            <p id="detailNote"></p>
+          </section>
+
+          <section class="detail-tags" id="detailTags"></section>
+        </div>
+
+        <div class="detail-modal__actions">
+          <button type="button" class="btn btn--primary btn--sm detail-copy-all" id="detailCopyAllBtn">
+            <span>复制完整提示词</span>
+          </button>
+          <button type="button" class="btn btn--secondary btn--sm detail-reroll-btn" id="detailRerollBtn" title="在当前筛选池里 3 秒随机翻牌 (快捷键 R)">
+            <span class="reroll-ico" aria-hidden="true">↻</span>
+            <span>再翻一张</span>
+          </button>
+          <button type="button" class="btn btn--ghost btn--sm" id="detailRollBackBtn" hidden title="回看上一张翻牌">
+            <span>↺ 回看</span>
+          </button>
+          <button type="button" class="btn btn--secondary btn--sm" id="detailFavBtn" aria-pressed="false" title="收藏 (快捷键 F)">
+            <span>★ 收藏</span>
+          </button>
+          <div class="detail-nav">
+            <button type="button" class="btn btn--ghost btn--sm" id="detailPrevBtn" aria-label="上一条">←</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="detailNextBtn" aria-label="下一条">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ FULLSCREEN 3-SECOND SPOTLIGHT FLIP MODAL ============ -->
+  <dialog class="pick-dialog" id="pickModal" aria-labelledby="pick-title">
+    <div class="pick">
+      <header class="pick__topbar">
+        <div class="pick__brand">
+          <img src="../assets/singularity-mark.png" alt="奇点造物所" width="24" height="25" class="brand__logo">
+          <strong>奇点造物所</strong>
+          <span class="pick__brand-tag">FLIP // 3 秒随机翻牌现场</span>
+          <span class="led-dot" id="pickTopLed" aria-hidden="true"></span>
+        </div>
+        <p>前 2 秒 60fps 匀速巡航，最后 1 秒急刹锁定；按 R 随时再翻。</p>
+        <button type="button" class="pick__close" id="pickCloseBtn" aria-label="关闭翻牌现场">
+          <span>ESC</span>
+          <span aria-hidden="true">✕</span>
+        </button>
+      </header>
+
+      <div class="pick__body">
+        <section class="pick__stage" aria-label="翻牌舞台">
+          <div class="pick__stage-head">
+            <div>
+              <span class="pick__kicker" id="pickPoolKicker">POOL // 全部实拍画面</span>
+              <h2 id="pick-title">今天拍哪个？</h2>
+            </div>
+            <span class="pick__pool-chip">
+              <span class="led-dot" id="pickChipLed" aria-hidden="true"></span>
+              <span id="pickPoolStatus">准备就绪</span>
+            </span>
+          </div>
+
+          <div class="ruler pick__stage-ruler" aria-hidden="true"></div>
+          <div class="pick__card-wrap" id="pickCardWrap"></div>
+
+          <div class="pick__quick" id="pickQuickBar" hidden>
+            <button type="button" class="btn btn--primary pick__quick-go" id="pickQuickCopyBtn">
+              <span>复制提示词</span><span aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="btn btn--secondary pick__quick-icon" id="pickQuickRollBtn">换一条</button>
+            <button type="button" class="btn btn--ghost pick__quick-icon" id="pickQuickBackBtn" aria-label="回看">↺</button>
+          </div>
+
+          <div class="pick__stage-foot">
+            <span id="pickStageHint">选好池子，按下开摇或按 R。</span>
+            <span id="pickStageMeta">6,231 REAL FRAMES</span>
+          </div>
+        </section>
+
+        <aside class="pick__console" aria-label="翻牌池设置">
+          <div class="pick__console-head">
+            <span class="mono-label">CONSOLE // 候选池</span>
+            <h3>先圈个池子</h3>
+            <p>可锁定当前频道、Muse 专区、含参考图或指定画幅。</p>
+          </div>
+
+          <div class="pick__pool-grid" id="pickPoolGrid" role="radiogroup" aria-label="翻牌范围"></div>
+
+          <div class="pick__flavor">
+            <label for="pickKeywordInput">KEYWORD // 加点口味（选填）</label>
+            <div class="pick__flavor-input">
+              <input id="pickKeywordInput" type="text" placeholder="比如 霓虹、POV、古风、一镜到底…" autocomplete="off" spellcheck="false">
+              <button type="button" id="pickKeywordClear" hidden aria-label="清空口味词">✕</button>
+            </div>
+          </div>
+
+          <p class="pick__pool-empty" id="pickEmptyAlert" hidden role="alert">
+            <span class="led-dot led-dot--off" aria-hidden="true"></span>
+            <span>这个池子里没有匹配条，删掉口味词或换个池子。</span>
+          </p>
+
+          <div class="pick__actions">
+            <button type="button" class="btn btn--primary btn--big btn--wide" id="pickRollBtn">
+              <span id="pickRollLabel">开始 3 秒随机翻牌</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+            <div class="pick__secondary" id="pickSecondaryBtns" hidden>
+              <button type="button" class="btn btn--secondary btn--sm" id="pickCopyBtn">复制提示词</button>
+              <button type="button" class="btn btn--secondary btn--sm" id="pickAgainBtn">再翻一条</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="pickBackBtn">回看</button>
+            </div>
+            <button type="button" class="pick__inspect" id="pickInspectBtn" hidden>
+              <span>打开完整镜头详情与参考图</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <p class="pick__microcopy">桌面按 <kbd>R</kbd> 随时再翻一次 · <kbd>Esc</kbd> 返回画廊</p>
+          </div>
+
+          <div class="pick__history" id="pickHistoryWrap" hidden>
+            <span class="mono-label">HISTORY // 本次翻过</span>
+            <div class="pick__history-track" id="pickHistoryTrack"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ FORMULA MODAL (Clean On-Demand Guide) ============ -->
+  <dialog class="sheet-modal" id="formulaModal" aria-labelledby="formulaModalTitle">
+    <div class="sheet-modal__panel">
+      <div class="sheet-modal__bar">
+        <span class="mono-label" id="formulaEyebrow">PROMPT FORMULA // 7 段视频提示词公式</span>
+        <button type="button" class="icon-btn" id="formulaCloseBtn" aria-label="关闭公式指南">✕</button>
+      </div>
+      <div class="ruler" aria-hidden="true"></div>
+      <div class="sheet-modal__body">
+        <h2 id="formulaModalTitle">好提示词不是形容词堆出来的，是七个变量说清楚。</h2>
+        <p class="sheet-modal__lead" id="formulaLead"></p>
+        <div class="formula-grid" id="formulaParts"></div>
+        <div class="formula-lower">
+          <div class="formula-box">
+            <h3>高频错题对照 <span>4 / 4</span></h3>
+            <div id="formulaMistakes"></div>
+          </div>
+          <div class="formula-box">
+            <h3>出片前自查 <span>CHECKLIST</span></h3>
+            <ol id="formulaChecklist"></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ CONTACT & GALLERY ECOSYSTEM MODAL ============ -->
+  <dialog class="contact-modal" id="contactModal" aria-labelledby="contactTitle">
+    <div class="contact-modal__panel">
+      <div class="sheet-modal__bar">
+        <span class="contact-brand-bar mono-label">
+          <img src="../assets/singularity-mark.png" alt="" width="20" height="21">
+          <span>奇点造物所 // SINGULARITY</span>
+        </span>
+        <button type="button" class="icon-btn" id="contactCloseBtn" aria-label="关闭交流弹窗">✕</button>
+      </div>
+      <div class="ruler" aria-hidden="true"></div>
+      <div class="contact-modal__body">
+        <h2 id="contactTitle">奇点造物所 · 在线画廊与交流支持</h2>
+        <p class="contact-modal__lead">Video Prompt Hub 与 Prompt Gallery 同属奇点造物所开源整理：视频提示词需要首帧/参考图时，可直接去在线画廊挑图配对。</p>
+
+        <a class="contact-card-link" href="https://lukaizj.github.io/prompt-gallery/" target="_blank" rel="noopener noreferrer">
+          <img src="../assets/singularity-mark.png" alt="" width="34" height="36">
+          <span>
+            <strong>在线画廊 · Prompt Gallery</strong>
+            <small>27,036 张 AI 图像参考与完整可复制生图提示词</small>
+          </span>
+          <span class="arrow-accent">↗</span>
+        </a>
+
+        <a class="contact-card-link" href="https://github.com/lukaizj/gzh-article-pipeline" target="_blank" rel="noopener noreferrer">
+          <span class="contact-card-badge">SKILL</span>
+          <span>
+            <strong>同作者开源 · 公众号自动写稿 Skill</strong>
+            <small>gzh-article-pipeline：选题、AI 封面配图、排版到推草稿箱闭环</small>
+          </span>
+          <span class="arrow-accent">↗</span>
+        </a>
+
+        <div class="contact-qrs">
+          <div class="contact-qr-box">
+            <img src="../assets/wechat-group-0105.webp" alt="AI 好用工具交流群二维码" loading="lazy">
+            <strong>AI 好用工具交流群</strong>
+            <span>扫码进群交流工作流</span>
+          </div>
+          <div class="contact-qr-box">
+            <img src="../assets/wechat-qr.webp" alt="主理人微信二维码" loading="lazy">
+            <strong>主理人微信 · LK</strong>
+            <span>备注「视频库」或「开源」</span>
+          </div>
+          <div class="contact-qr-box">
+            <img src="../assets/sponsor.png" alt="微信赞赏支持" loading="lazy">
+            <strong>赞赏支持</strong>
+            <span>觉得省时，请喝杯冰美式</span>
+          </div>
+        </div>
+
+        <div class="contact-copy-row">
+          <button type="button" class="btn btn--secondary btn--sm" id="copyWxBtn">复制微信号 lukai391424</button>
+          <button type="button" class="btn btn--secondary btn--sm" id="copyMpBtn">复制公众号「奇点造物所」</button>
+        </div>
+
+        <div class="contact-mp-banner">
+          <img src="../assets/mp-qidian-card.png" alt="微信搜一搜：奇点造物所" loading="lazy">
+          <span>关注公众号「奇点造物所」· 持续更新视频与图像提示词库</span>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">本站需要 JavaScript 加载分片索引与提示词。请直接查阅仓库中的 data/prompts.json 或 data/catalog.csv。</div>
+  </noscript>
+
+  <script src="./works.js?v=74b869506c"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

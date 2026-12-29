@@ -1,0 +1,17 @@
+{
+  "name": "video-prompt-hub",
+  "version": "0.3.1",
+  "private": true,
+  "type": "module",
+  "description": "Video Prompt Hub · 视频提示词档案 — 6,279 条视频提示词与 377 条 Muse 专区的分片静态暗房档案",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs",
+    "dev": "node scripts/serve.mjs --open",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

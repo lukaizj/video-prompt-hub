@@ -1,0 +1,107 @@
+[
+  {
+    "name": "电影叙事",
+    "slug": "cine",
+    "en": "Cinematic",
+    "count": 1199,
+    "file": "cine.json"
+  },
+  {
+    "name": "动作特效",
+    "slug": "action",
+    "en": "Action & VFX",
+    "count": 937,
+    "file": "action.json"
+  },
+  {
+    "name": "人像时尚",
+    "slug": "port",
+    "en": "Portrait & Fashion",
+    "count": 117,
+    "file": "port.json"
+  },
+  {
+    "name": "产品广告",
+    "slug": "prod",
+    "en": "Product & Commercial",
+    "count": 518,
+    "file": "prod.json"
+  },
+  {
+    "name": "自然风光",
+    "slug": "nature",
+    "en": "Nature",
+    "count": 747,
+    "file": "nature.json"
+  },
+  {
+    "name": "城市建筑",
+    "slug": "city",
+    "en": "City & Architecture",
+    "count": 26,
+    "file": "city.json"
+  },
+  {
+    "name": "动漫幻想",
+    "slug": "fant",
+    "en": "Anime & Fantasy",
+    "count": 225,
+    "file": "fant.json"
+  },
+  {
+    "name": "抽象动效",
+    "slug": "abs",
+    "en": "Abstract & Motion",
+    "count": 340,
+    "file": "abs.json"
+  },
+  {
+    "name": "生活 Vlog",
+    "slug": "life",
+    "en": "Life & Vlog",
+    "count": 502,
+    "file": "life.json"
+  },
+  {
+    "name": "口播讲解",
+    "slug": "talk",
+    "en": "Talking & Explainer",
+    "count": 521,
+    "file": "talk.json"
+  },
+  {
+    "name": "音乐舞蹈",
+    "slug": "music",
+    "en": "Music & Dance",
+    "count": 313,
+    "file": "music.json"
+  },
+  {
+    "name": "历史纪实",
+    "slug": "doc",
+    "en": "History & Documentary",
+    "count": 182,
+    "file": "doc.json"
+  },
+  {
+    "name": "游戏角色",
+    "slug": "game",
+    "en": "Game & Character",
+    "count": 229,
+    "file": "game.json"
+  },
+  {
+    "name": "创意社交",
+    "slug": "social",
+    "en": "Viral & Social",
+    "count": 319,
+    "file": "social.json"
+  },
+  {
+    "name": "视频编辑",
+    "slug": "edit",
+    "en": "Editing & Remix",
+    "count": 104,
+    "file": "edit.json"
+  }
+]

@@ -1,0 +1,546 @@
+{
+  "updatedAt": "2026-12-29",
+  "total": 6279,
+  "featured": 8,
+  "museTotal": 377,
+  "refImageNeeded": 1765,
+  "withLocalRef": 35,
+  "withRealFrame": 5031,
+  "withMedia": 6279,
+  "categories": [
+    {
+      "name": "电影叙事",
+      "slug": "cine",
+      "en": "Cinematic",
+      "count": 1199
+    },
+    {
+      "name": "动作特效",
+      "slug": "action",
+      "en": "Action & VFX",
+      "count": 937
+    },
+    {
+      "name": "人像时尚",
+      "slug": "port",
+      "en": "Portrait & Fashion",
+      "count": 117
+    },
+    {
+      "name": "产品广告",
+      "slug": "prod",
+      "en": "Product & Commercial",
+      "count": 518
+    },
+    {
+      "name": "自然风光",
+      "slug": "nature",
+      "en": "Nature",
+      "count": 747
+    },
+    {
+      "name": "城市建筑",
+      "slug": "city",
+      "en": "City & Architecture",
+      "count": 26
+    },
+    {
+      "name": "动漫幻想",
+      "slug": "fant",
+      "en": "Anime & Fantasy",
+      "count": 225
+    },
+    {
+      "name": "抽象动效",
+      "slug": "abs",
+      "en": "Abstract & Motion",
+      "count": 340
+    },
+    {
+      "name": "生活 Vlog",
+      "slug": "life",
+      "en": "Life & Vlog",
+      "count": 502
+    },
+    {
+      "name": "口播讲解",
+      "slug": "talk",
+      "en": "Talking & Explainer",
+      "count": 521
+    },
+    {
+      "name": "音乐舞蹈",
+      "slug": "music",
+      "en": "Music & Dance",
+      "count": 313
+    },
+    {
+      "name": "历史纪实",
+      "slug": "doc",
+      "en": "History & Documentary",
+      "count": 182
+    },
+    {
+      "name": "游戏角色",
+      "slug": "game",
+      "en": "Game & Character",
+      "count": 229
+    },
+    {
+      "name": "创意社交",
+      "slug": "social",
+      "en": "Viral & Social",
+      "count": 319
+    },
+    {
+      "name": "视频编辑",
+      "slug": "edit",
+      "en": "Editing & Remix",
+      "count": 104
+    }
+  ],
+  "collections": [
+    {
+      "name": "精选原库",
+      "slug": "featured",
+      "count": 48
+    },
+    {
+      "name": "Muse 专题",
+      "slug": "muse",
+      "count": 329
+    },
+    {
+      "name": "视频案例库",
+      "slug": "cases",
+      "count": 5902
+    }
+  ],
+  "museSubs": [
+    {
+      "name": "自拍 / Vlog",
+      "count": 74
+    },
+    {
+      "name": "男友 POV",
+      "count": 59
+    },
+    {
+      "name": "案例库实测",
+      "count": 48
+    },
+    {
+      "name": "多镜头卡点（参考图）",
+      "count": 31
+    },
+    {
+      "name": "时尚人像",
+      "count": 25
+    },
+    {
+      "name": "古风 / 东方美学",
+      "count": 25
+    },
+    {
+      "name": "脚本 / 对话 / ASMR",
+      "count": 25
+    },
+    {
+      "name": "舞蹈 / 动作",
+      "count": 18
+    },
+    {
+      "name": "纪实 / 风光",
+      "count": 14
+    },
+    {
+      "name": "80/90年代怀旧",
+      "count": 14
+    },
+    {
+      "name": "奇幻 / 动画 CG",
+      "count": 14
+    },
+    {
+      "name": "电影感剧情",
+      "count": 13
+    },
+    {
+      "name": "转场 / 变装",
+      "count": 10
+    },
+    {
+      "name": "综合精选",
+      "count": 7
+    }
+  ],
+  "models": [
+    {
+      "name": "Claude Opus",
+      "count": 1841
+    },
+    {
+      "name": "Seedance",
+      "count": 1448
+    },
+    {
+      "name": "Seedance 2.5",
+      "count": 775
+    },
+    {
+      "name": "Muse Video",
+      "count": 377
+    },
+    {
+      "name": "MiniMax H3",
+      "count": 316
+    },
+    {
+      "name": "Hailuo (MiniMax H3)",
+      "count": 286
+    },
+    {
+      "name": "Seedance 2.5 Flash",
+      "count": 140
+    },
+    {
+      "name": "GPT",
+      "count": 117
+    },
+    {
+      "name": "Claude Fable",
+      "count": 115
+    },
+    {
+      "name": "Kling",
+      "count": 68
+    },
+    {
+      "name": "Wan 3.0",
+      "count": 68
+    },
+    {
+      "name": "Kling 4.0",
+      "count": 60
+    },
+    {
+      "name": "Wan",
+      "count": 56
+    },
+    {
+      "name": "Claude Sonnet",
+      "count": 44
+    },
+    {
+      "name": "Veo",
+      "count": 35
+    },
+    {
+      "name": "Veo 3.1",
+      "count": 35
+    },
+    {
+      "name": "Gemini Omni Flash",
+      "count": 34
+    },
+    {
+      "name": "Kling 3.0",
+      "count": 32
+    },
+    {
+      "name": "Gemini Omni",
+      "count": 28
+    },
+    {
+      "name": "Midjourney Video",
+      "count": 27
+    },
+    {
+      "name": "Grok Imagine",
+      "count": 19
+    },
+    {
+      "name": "P-Video",
+      "count": 18
+    },
+    {
+      "name": "Gemini",
+      "count": 16
+    },
+    {
+      "name": "Sora 2",
+      "count": 16
+    },
+    {
+      "name": "Agnes Video",
+      "count": 15
+    },
+    {
+      "name": "Qwen",
+      "count": 15
+    },
+    {
+      "name": "BACH",
+      "count": 14
+    },
+    {
+      "name": "MAGI-2",
+      "count": 14
+    },
+    {
+      "name": "Seedance 2.6",
+      "count": 14
+    },
+    {
+      "name": "LTX",
+      "count": 13
+    },
+    {
+      "name": "Luma Ray",
+      "count": 13
+    },
+    {
+      "name": "Pika 2.5",
+      "count": 13
+    },
+    {
+      "name": "Sora",
+      "count": 13
+    },
+    {
+      "name": "HeyGen",
+      "count": 12
+    },
+    {
+      "name": "Runway Gen-4.5",
+      "count": 12
+    },
+    {
+      "name": "Vidu",
+      "count": 12
+    },
+    {
+      "name": "DeepSeek",
+      "count": 11
+    },
+    {
+      "name": "FLUX Video",
+      "count": 11
+    },
+    {
+      "name": "Pika",
+      "count": 10
+    },
+    {
+      "name": "Runway",
+      "count": 10
+    },
+    {
+      "name": "Adobe Firefly Video",
+      "count": 9
+    },
+    {
+      "name": "Genie",
+      "count": 9
+    },
+    {
+      "name": "GLM",
+      "count": 9
+    },
+    {
+      "name": "Grok",
+      "count": 8
+    },
+    {
+      "name": "HappyHorse",
+      "count": 8
+    },
+    {
+      "name": "Kimi",
+      "count": 8
+    },
+    {
+      "name": "MAGI",
+      "count": 7
+    },
+    {
+      "name": "PixVerse",
+      "count": 7
+    },
+    {
+      "name": "Vivix W",
+      "count": 7
+    },
+    {
+      "name": "Atlas",
+      "count": 5
+    },
+    {
+      "name": "Hailuo 02",
+      "count": 5
+    },
+    {
+      "name": "HunyuanVideo",
+      "count": 5
+    },
+    {
+      "name": "Veo 3",
+      "count": 5
+    },
+    {
+      "name": "Hedra",
+      "count": 4
+    },
+    {
+      "name": "LongCat-Video",
+      "count": 4
+    },
+    {
+      "name": "OmniHuman",
+      "count": 4
+    },
+    {
+      "name": "SenseNova-Realita",
+      "count": 4
+    },
+    {
+      "name": "Cosmos",
+      "count": 3
+    },
+    {
+      "name": "HyperFlow H3",
+      "count": 3
+    },
+    {
+      "name": "Marey",
+      "count": 3
+    },
+    {
+      "name": "MuseSteamer",
+      "count": 3
+    },
+    {
+      "name": "Ovi",
+      "count": 3
+    },
+    {
+      "name": "SkyReels",
+      "count": 3
+    },
+    {
+      "name": "Tavus",
+      "count": 3
+    },
+    {
+      "name": "Viggle Remake",
+      "count": 3
+    },
+    {
+      "name": "Boreal",
+      "count": 2
+    },
+    {
+      "name": "Krea Realtime",
+      "count": 2
+    },
+    {
+      "name": "Lucy",
+      "count": 2
+    },
+    {
+      "name": "Mochi",
+      "count": 2
+    },
+    {
+      "name": "Odyssey-3",
+      "count": 2
+    },
+    {
+      "name": "PAN",
+      "count": 2
+    },
+    {
+      "name": "Runway GWM Worlds",
+      "count": 2
+    },
+    {
+      "name": "Synthesia",
+      "count": 2
+    },
+    {
+      "name": "CogVideoX",
+      "count": 1
+    },
+    {
+      "name": "Higgsfield Cinema Studio",
+      "count": 1
+    },
+    {
+      "name": "Kandinsky Video",
+      "count": 1
+    },
+    {
+      "name": "SANA-Video",
+      "count": 1
+    },
+    {
+      "name": "Step-Video",
+      "count": 1
+    },
+    {
+      "name": "Utopai X",
+      "count": 1
+    }
+  ],
+  "aspectBuckets": [
+    {
+      "name": "16:9",
+      "count": 3650
+    },
+    {
+      "name": "9:16",
+      "count": 711
+    },
+    {
+      "name": "1:1",
+      "count": 374
+    },
+    {
+      "name": "4:5",
+      "count": 190
+    },
+    {
+      "name": "4:3",
+      "count": 127
+    },
+    {
+      "name": "21:9",
+      "count": 97
+    },
+    {
+      "name": "3:2",
+      "count": 94
+    },
+    {
+      "name": "3:4",
+      "count": 93
+    },
+    {
+      "name": "2:3",
+      "count": 19
+    },
+    {
+      "name": "其他横屏",
+      "count": 41
+    },
+    {
+      "name": "其他竖屏",
+      "count": 2
+    }
+  ],
+  "duration": {
+    "min": 0.3,
+    "max": 732.3,
+    "avg": 40.7
+  }
+}
