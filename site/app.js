@@ -282,6 +282,212 @@
   let detailRolling = false;
   let detailRollHistory = [];
 
+  /* ---------------- Decoded Image Cache & Zero-Blank Roll Feeder ---------------- */
+  const loadedImgMap = new Map();
+  const loadingImgMap = new Map();
+  const MAX_LOADED_CACHE = 200;
+
+  function cacheDecodedImg(id, img) {
+    if (!id || !img || !img.complete || !img.naturalWidth) return;
+    if (!loadedImgMap.has(id) && loadedImgMap.size >= MAX_LOADED_CACHE) {
+      const oldest = loadedImgMap.keys().next().value;
+      if (oldest) loadedImgMap.delete(oldest);
+    }
+    loadedImgMap.set(id, img);
+  }
+
+  function preloadCover(item) {
+    if (!item) return Promise.resolve(null);
+    const src = item.cover || item.thumb;
+    if (!src) return Promise.resolve(null);
+    const hit = loadedImgMap.get(item.id);
+    if (hit && hit.complete && hit.naturalWidth) return Promise.resolve(hit);
+    if (loadingImgMap.has(item.id)) return loadingImgMap.get(item.id);
+    const p = new Promise((resolve) => {
+      const im = new Image();
+      im.decoding = 'async';
+      const done = () => {
+        loadingImgMap.delete(item.id);
+        if (im.naturalWidth > 0) {
+          cacheDecodedImg(item.id, im);
+          resolve(im);
+        } else {
+          resolve(null);
+        }
+      };
+      im.onload = () => {
+        if (typeof im.decode === 'function') im.decode().catch(() => {}).finally(done);
+        else done();
+      };
+      im.onerror = () => {
+        loadingImgMap.delete(item.id);
+        resolve(null);
+      };
+      im.src = src;
+    });
+    loadingImgMap.set(item.id, p);
+    return p;
+  }
+
+  function syncVisibleGalleryImgs() {
+    const imgs = document.querySelectorAll('#masonryGrid .shot-card');
+    imgs.forEach((card) => {
+      const id = card.dataset.id;
+      const im = card.querySelector('.shot-card__media img');
+      if (id && im && im.complete && im.naturalWidth > 0) cacheDecodedImg(id, im);
+    });
+  }
+
+  function warmRollDeck(pool, count = 16) {
+    if (!pool || !pool.length) return;
+    const candidates = [];
+    const seen = new Set();
+    const maxTries = Math.min(pool.length * 2, count * 4);
+    for (let i = 0; i < maxTries && candidates.length < count; i++) {
+      const w = pool[Math.floor(Math.random() * pool.length)];
+      if (!w || seen.has(w.id) || loadedImgMap.has(w.id)) continue;
+      seen.add(w.id);
+      candidates.push(w);
+    }
+    let cursor = 0;
+    const worker = async () => {
+      while (cursor < candidates.length) {
+        const w = candidates[cursor++];
+        await preloadCover(w);
+      }
+    };
+    Promise.all(Array.from({ length: Math.min(4, candidates.length) }, worker));
+  }
+
+  function drawContainedOnCanvas(canvas, img) {
+    if (!canvas || !img || !img.naturalWidth || !img.naturalHeight) return false;
+    const rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : null;
+    const cssW = Math.max(240, Math.round((rect ? rect.width : 520) - 20));
+    const cssH = Math.max(180, Math.round((rect ? rect.height : 280) - 20));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const targetW = Math.round(cssW * dpr);
+    const targetH = Math.round(cssH * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+      canvas.style.width = cssW + 'px';
+      canvas.style.height = cssH + 'px';
+    }
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return false;
+    ctx.clearRect(0, 0, targetW, targetH);
+    const scale = Math.min(targetW / img.naturalWidth, targetH / img.naturalHeight);
+    const dw = Math.round(img.naturalWidth * scale);
+    const dh = Math.round(img.naturalHeight * scale);
+    const dx = Math.round((targetW - dw) / 2);
+    const dy = Math.round((targetH - dh) / 2);
+    ctx.drawImage(img, dx, dy, dw, dh);
+    return true;
+  }
+
+  /**
+   * 创建零白屏翻牌帧源：
+   * - 优先使用已解码缓存图（0ms 立即起跑）
+   * - 同步并发拉取 18 张当前池新鲜图，解码完成后无缝注入滚轮
+   * - 绝不向滚轮输出未解码图片，彻底解决公网 67ms 切图导致前面全黑的问题
+   */
+  function createRollFeeder(pool, target) {
+    syncVisibleGalleryImgs();
+    const targetReady = preloadCover(target);
+
+    const poolIdSet = new Set(pool.map((w) => w.id));
+    const cachedInPool = [];
+    for (const [id, im] of loadedImgMap.entries()) {
+      if (id !== target.id && poolIdSet.has(id) && im.complete && im.naturalWidth > 0) {
+        const w = BY_ID.get(id);
+        if (w) cachedInPool.push({ work: w, img: im });
+      }
+    }
+    // 乱序打散缓存池
+    for (let i = cachedInPool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [cachedInPool[i], cachedInPool[j]] = [cachedInPool[j], cachedInPool[i]];
+    }
+
+    // 兜底：若刚切换冷门池子导致池内 0 缓存，先借用全站已加载实拍图避免首帧黑屏
+    const globalFallback = [];
+    if (cachedInPool.length < 4) {
+      for (const [id, im] of loadedImgMap.entries()) {
+        if (id !== target.id && im.complete && im.naturalWidth > 0) {
+          const w = BY_ID.get(id);
+          if (w && w.hasRealFrame) globalFallback.push({ work: w, img: im });
+        }
+      }
+    }
+
+    const freshQueue = [];
+    const seenFresh = new Set([target.id]);
+    const freshPlan = [];
+    const tries = Math.min(pool.length * 2, 64);
+    for (let i = 0; i < tries && freshPlan.length < 20; i++) {
+      const w = pool[Math.floor(Math.random() * pool.length)];
+      if (!w || seenFresh.has(w.id) || loadedImgMap.has(w.id)) continue;
+      seenFresh.add(w.id);
+      freshPlan.push(w);
+    }
+
+    let firstBatchResolve = null;
+    const firstBatchPromise = new Promise((r) => { firstBatchResolve = r; });
+    let freshCursor = 0;
+    let alive = true;
+    const pump = async () => {
+      while (alive && freshCursor < freshPlan.length) {
+        const w = freshPlan[freshCursor++];
+        const im = await preloadCover(w);
+        if (alive && im) {
+          freshQueue.push({ work: w, img: im });
+          if (freshQueue.length >= 2 && firstBatchResolve) {
+            firstBatchResolve();
+            firstBatchResolve = null;
+          }
+        }
+      }
+      if (firstBatchResolve) {
+        firstBatchResolve();
+        firstBatchResolve = null;
+      }
+    };
+    Promise.all(Array.from({ length: Math.min(6, freshPlan.length) }, pump));
+
+    // 若当前池已有 >=4 张已解码图，0ms 立即开跑；冷启动最多等 260ms 让池内首批图解码
+    const startGate =
+      cachedInPool.length >= 4
+        ? Promise.resolve()
+        : Promise.race([firstBatchPromise, new Promise((r) => setTimeout(r, 260))]);
+
+    const readyBank = cachedInPool.slice();
+    let freshIdx = 0;
+
+    return {
+      targetReady,
+      startGate,
+      stop() { alive = false; },
+      next(excludeId) {
+        // 优先消费刚解码完的新鲜池内图，让每次翻牌画面新鲜丰富
+        if (freshIdx < freshQueue.length) {
+          const entry = freshQueue[freshIdx++];
+          readyBank.push(entry);
+          if (entry.work.id !== excludeId) return entry;
+        }
+        const source = readyBank.length ? readyBank : globalFallback;
+        if (source.length === 1) return source[0];
+        if (source.length > 1) {
+          for (let t = 0; t < 6; t++) {
+            const pick = source[Math.floor(Math.random() * source.length)];
+            if (pick.work.id !== excludeId) return pick;
+          }
+          return source[0];
+        }
+        return { work: target, img: loadedImgMap.get(target.id) || null };
+      },
+    };
+  }
+
   function hashSeed(str, seed) {
     let h = (seed ^ 0x811c9dc5) >>> 0;
     for (let i = 0; i < str.length; i++) {
@@ -681,6 +887,11 @@
           <span class="shot-card__model">${esc(metaRight)}</span>
         </div>
       </button>`;
+    const imgEl = el.querySelector('.shot-card__media img');
+    if (imgEl) {
+      if (imgEl.complete && imgEl.naturalWidth > 0) cacheDecodedImg(item.id, imgEl);
+      else imgEl.addEventListener('load', () => cacheDecodedImg(item.id, imgEl), { once: true });
+    }
     return el;
   }
 
@@ -783,8 +994,14 @@
     $('detailRollBackBtn').hidden = detailRollHistory.length < 2;
   }
 
+  let detailFeeder = null;
+
   function cancelDetailRoll() {
     detailRollSession++;
+    if (detailFeeder) {
+      detailFeeder.stop();
+      detailFeeder = null;
+    }
     if (detailRollRaf) {
       cancelAnimationFrame(detailRollRaf);
       detailRollRaf = 0;
@@ -796,15 +1013,26 @@
     $('detailRollBadge').hidden = true;
     $('detailRollBadge').classList.remove('is-done');
     $('detailCopyAllBtn').disabled = false;
+    const canvas = $('detailRollCanvas');
+    if (canvas) canvas.hidden = true;
+    $('detailMainImg').hidden = false;
   }
 
-  function renderDetailRollFrame(item) {
+  function renderDetailRollFrame(item, decodedImg) {
     $('detailCodeLabel').textContent = `SHOT ${pad4(item.no)} // ${item.category}`;
     $('detailDots').innerHTML = dotWordmarkSVG(pad4(item.no));
     $('detailTitle').textContent = item.title;
     $('detailSubtitle').textContent = item.subtitle;
-    $('detailMainImg').src = item.cover || item.thumb || '';
-    $('detailMainImg').alt = item.title;
+    const canvas = $('detailRollCanvas');
+    if (decodedImg && canvas && drawContainedOnCanvas(canvas, decodedImg)) {
+      canvas.hidden = false;
+      $('detailMainImg').hidden = true;
+    } else if (item.cover || item.thumb) {
+      if (canvas) canvas.hidden = true;
+      $('detailMainImg').hidden = false;
+      $('detailMainImg').src = item.cover || item.thumb;
+      $('detailMainImg').alt = item.title;
+    }
     $('detailStageTag').textContent = '3 秒随机翻牌中';
     $('detailThumbs').hidden = true;
     $('detailZhBlock').hidden = true;
@@ -835,8 +1063,8 @@
 
     const target = pickRandom(currentDetailId);
     const shardWarm = loadShard(target.shard).catch(() => null);
-    // 预热图片避免锁定闪烁
-    if (target.cover) { const im = new Image(); im.src = target.cover; }
+    const feeder = createRollFeeder(pool, target);
+    detailFeeder = feeder;
 
     const dlg = $('detailModal');
     if (!dlg.open) dlg.showModal();
@@ -855,8 +1083,13 @@
 
     const finishLock = () => {
       if (session !== detailRollSession || !dlg.open) return;
+      feeder.stop();
+      detailFeeder = null;
       detailRollRaf = 0;
       detailRolling = false;
+      const canvas = $('detailRollCanvas');
+      if (canvas) canvas.hidden = true;
+      $('detailMainImg').hidden = false;
       dlg.classList.remove('is-rolling');
       dlg.classList.add('is-winner');
       $('detailRerollBtn').classList.remove('is-spin');
@@ -870,6 +1103,7 @@
         if (detailRollHistory.length > 30) detailRollHistory.shift();
       }
       openDetail(target.id, { preserveRollBanner: true });
+      warmRollDeck(pool, 12);
 
       detailRollLandTimer = setTimeout(() => {
         if (session !== detailRollSession) return;
@@ -880,33 +1114,36 @@
     };
 
     if (reduceMotion) {
-      shardWarm.finally(finishLock);
+      Promise.all([shardWarm, Promise.race([feeder.targetReady, new Promise((r) => setTimeout(r, 600))])]).finally(finishLock);
       return;
     }
 
-    let startAt = 0;
-    let stepIdx = 0;
-    let lastId = currentDetailId || '';
-    const finalStep = FLIP_DELAYS.length;
-
-    const loop = (now) => {
+    feeder.startGate.then(() => {
       if (session !== detailRollSession || !dlg.open) return;
-      if (!startAt) startAt = now;
-      if (now - startAt >= FLIP_SCHEDULE[stepIdx]) {
-        if (stepIdx < finalStep) {
-          const item = pickRandom(lastId);
-          lastId = item.id;
-          renderDetailRollFrame(item);
-          if (stepIdx === finalStep - 5) $('detailRollText').textContent = '即将锁定…';
-          stepIdx++;
-        } else {
-          shardWarm.finally(finishLock);
-          return;
+      let startAt = 0;
+      let stepIdx = 0;
+      let lastId = currentDetailId || '';
+      const finalStep = FLIP_DELAYS.length;
+
+      const loop = (now) => {
+        if (session !== detailRollSession || !dlg.open) return;
+        if (!startAt) startAt = now;
+        if (now - startAt >= FLIP_SCHEDULE[stepIdx]) {
+          if (stepIdx < finalStep) {
+            const entry = feeder.next(lastId);
+            lastId = entry.work.id;
+            renderDetailRollFrame(entry.work, entry.img);
+            if (stepIdx === finalStep - 5) $('detailRollText').textContent = '即将锁定…';
+            stepIdx++;
+          } else {
+            Promise.all([shardWarm, Promise.race([feeder.targetReady, new Promise((r) => setTimeout(r, 600))])]).finally(finishLock);
+            return;
+          }
         }
-      }
+        detailRollRaf = requestAnimationFrame(loop);
+      };
       detailRollRaf = requestAnimationFrame(loop);
-    };
-    detailRollRaf = requestAnimationFrame(loop);
+    });
   }
 
   async function openDetail(id, { preserveRollBanner = false } = {}) {
@@ -1088,7 +1325,19 @@
     history: [],
     historyIdx: -1,
     rafId: 0,
+    session: 0,
+    feeder: null,
   };
+
+  function cancelPickRoll() {
+    pickState.session++;
+    cancelAnimationFrame(pickState.rafId);
+    pickState.rafId = 0;
+    if (pickState.feeder) {
+      pickState.feeder.stop();
+      pickState.feeder = null;
+    }
+  }
 
   function getPickPool(poolId = pickState.poolId, kw = pickState.keyword) {
     const def = PICK_POOLS.find((p) => p.id === poolId) || PICK_POOLS[1];
@@ -1146,7 +1395,38 @@
     }
   }
 
-  function renderPickCard() {
+  function ensurePickCardDOM() {
+    const wrap = $('pickCardWrap');
+    let card = wrap.querySelector('.pick-card');
+    if (card) return card;
+    wrap.innerHTML = `
+      <article class="pick-card">
+        <div class="pick-card__bar">
+          <span data-pk="code"></span>
+          <span class="pick-card__state">
+            <span data-pk="state"></span>
+            <span class="led-dot" data-pk="led"></span>
+          </span>
+        </div>
+        <div class="pick-card__media">
+          <canvas class="roll-canvas" data-pk="canvas" hidden aria-hidden="true"></canvas>
+          <img data-pk="img" alt="" decoding="async">
+        </div>
+        <div class="pick-card__body">
+          <h3 data-pk="title"></h3>
+          <p class="pick-card__excerpt" data-pk="excerpt"></p>
+          <dl class="pick-card__stats">
+            <div><dt>CATEGORY</dt><dd data-pk="cat"></dd></div>
+            <div><dt>ASPECT</dt><dd data-pk="aspect"></dd></div>
+            <div><dt>DURATION</dt><dd data-pk="dur"></dd></div>
+            <div><dt>MODEL</dt><dd data-pk="model"></dd></div>
+          </dl>
+        </div>
+      </article>`;
+    return wrap.querySelector('.pick-card');
+  }
+
+  function renderPickCard(decodedImg = null) {
     const wrap = $('pickCardWrap');
     const item = pickState.current;
     const def = PICK_POOLS.find((p) => p.id === pickState.poolId) || PICK_POOLS[1];
@@ -1162,29 +1442,34 @@
     }
 
     const rolling = pickState.phase === 'rolling';
-    wrap.innerHTML = `
-      <article class="pick-card ${rolling ? 'pick-card--rolling' : 'pick-card--landed'}">
-        <div class="pick-card__bar">
-          <span>SHOT ${pad4(item.no)}</span>
-          <span class="pick-card__state">
-            <span>${rolling ? 'ROLLING // 翻牌中' : `LOCKED // ${esc(def.label)}`}</span>
-            <span class="led-dot ${rolling ? 'is-pulsing' : ''}"></span>
-          </span>
-        </div>
-        <div class="pick-card__media">
-          <img src="${esc(item.cover || item.thumb)}" alt="${esc(item.title)}" decoding="async">
-        </div>
-        <div class="pick-card__body">
-          <h3>${esc(item.title)}</h3>
-          <p class="pick-card__excerpt">${esc(item.excerpt)}</p>
-          <dl class="pick-card__stats">
-            <div><dt>CATEGORY</dt><dd>${esc(item.museSub || item.category)}</dd></div>
-            <div><dt>ASPECT</dt><dd>${esc(item.aspectBucket || item.aspect || '—')}</dd></div>
-            <div><dt>DURATION</dt><dd>${typeof item.duration === 'number' ? item.duration + 's' : '—'}</dd></div>
-            <div><dt>MODEL</dt><dd>${esc(item.models[0] || '—')}</dd></div>
-          </dl>
-        </div>
-      </article>`;
+    const card = ensurePickCardDOM();
+    card.classList.toggle('pick-card--rolling', rolling);
+    card.classList.toggle('pick-card--landed', !rolling);
+
+    card.querySelector('[data-pk="code"]').textContent = `SHOT ${pad4(item.no)}`;
+    card.querySelector('[data-pk="state"]').textContent = rolling ? 'ROLLING // 翻牌中' : `LOCKED // ${def.label}`;
+    card.querySelector('[data-pk="led"]').classList.toggle('is-pulsing', rolling);
+    card.querySelector('[data-pk="title"]').textContent = item.title;
+    card.querySelector('[data-pk="excerpt"]').textContent = item.excerpt;
+    card.querySelector('[data-pk="cat"]').textContent = item.museSub || item.category;
+    card.querySelector('[data-pk="aspect"]').textContent = item.aspectBucket || item.aspect || '—';
+    card.querySelector('[data-pk="dur"]').textContent = typeof item.duration === 'number' ? item.duration + 's' : '—';
+    card.querySelector('[data-pk="model"]').textContent = item.models[0] || '—';
+
+    const canvas = card.querySelector('[data-pk="canvas"]');
+    const imgEl = card.querySelector('[data-pk="img"]');
+    const cachedIm = decodedImg || loadedImgMap.get(item.id) || null;
+
+    if (rolling && cachedIm && drawContainedOnCanvas(canvas, cachedIm)) {
+      canvas.hidden = false;
+      imgEl.hidden = true;
+    } else {
+      canvas.hidden = true;
+      imgEl.hidden = false;
+      const src = item.cover || item.thumb || '';
+      if (imgEl.getAttribute('src') !== src) imgEl.src = src;
+      imgEl.alt = item.title;
+    }
   }
 
   function rollPick() {
@@ -1194,7 +1479,8 @@
       renderPickCard();
       return;
     }
-    cancelAnimationFrame(pickState.rafId);
+    cancelPickRoll();
+    const session = pickState.session;
 
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const pickRandom = (excludeId) => {
@@ -1204,47 +1490,65 @@
       return c;
     };
 
+    const target = pickRandom(pickState.current?.id);
+    loadShard(target.shard).catch(() => {});
+    const feeder = createRollFeeder(pool, target);
+    pickState.feeder = feeder;
+
     const land = (chosen) => {
+      if (session !== pickState.session) return;
+      feeder.stop();
+      pickState.feeder = null;
+      pickState.rafId = 0;
       pickState.phase = 'result';
       pickState.current = chosen;
       pickState.history = pickState.history.slice(0, pickState.historyIdx + 1);
       pickState.history.push(chosen);
       pickState.historyIdx = pickState.history.length - 1;
       renderPickConsole();
-      renderPickCard();
+      renderPickCard(loadedImgMap.get(chosen.id) || null);
+      warmRollDeck(pool, 14);
     };
 
-    const target = pickRandom(pickState.current?.id);
-    loadShard(target.shard).catch(() => {});
-    if (target.cover) { const im = new Image(); im.src = target.cover; }
-
     if (reduceMotion) {
-      land(target);
+      Promise.race([feeder.targetReady, new Promise((r) => setTimeout(r, 600))]).finally(() => land(target));
       return;
     }
 
     pickState.phase = 'rolling';
-    let startAt = 0;
-    let stepIdx = 0;
-    const finalStep = FLIP_DELAYS.length;
-
-    const tick = (now) => {
-      if (!startAt) startAt = now;
-      if (now - startAt >= FLIP_SCHEDULE[stepIdx]) {
-        if (stepIdx < finalStep) {
-          pickState.current = pickRandom(pickState.current?.id);
-          renderPickCard();
-          if (stepIdx === finalStep - 5) $('pickPoolStatus').textContent = '即将锁定…';
-          stepIdx++;
-        } else {
-          land(target);
-          return;
-        }
-      }
-      pickState.rafId = requestAnimationFrame(tick);
-    };
     renderPickConsole();
-    pickState.rafId = requestAnimationFrame(tick);
+    // 若已有已解码图，立刻画出首帧避免任何一毫秒空白
+    const initialEntry = feeder.next(pickState.current?.id);
+    if (initialEntry && initialEntry.img) {
+      pickState.current = initialEntry.work;
+      renderPickCard(initialEntry.img);
+    }
+
+    feeder.startGate.then(() => {
+      if (session !== pickState.session) return;
+      let startAt = 0;
+      let stepIdx = 0;
+      const finalStep = FLIP_DELAYS.length;
+
+      const tick = (now) => {
+        if (session !== pickState.session) return;
+        if (!startAt) startAt = now;
+        if (now - startAt >= FLIP_SCHEDULE[stepIdx]) {
+          if (stepIdx < finalStep) {
+            const entry = feeder.next(pickState.current?.id);
+            pickState.current = entry.work;
+            renderPickCard(entry.img);
+            if (stepIdx === finalStep - 5) $('pickPoolStatus').textContent = '即将锁定…';
+            stepIdx++;
+          } else {
+            Promise.race([feeder.targetReady, new Promise((r) => setTimeout(r, 600))]).finally(() => land(target));
+            return;
+          }
+        }
+        pickState.rafId = requestAnimationFrame(tick);
+      };
+      pickState.rafId = requestAnimationFrame(tick);
+    });
   }
 
   function openPickModal(poolId) {
@@ -1594,7 +1898,7 @@
         }
       }
     });
-    pickDlg.addEventListener('close', () => cancelAnimationFrame(pickState.rafId));
+    pickDlg.addEventListener('close', cancelPickRoll);
     $('pickKeywordInput').addEventListener('input', (e) => {
       pickState.keyword = e.target.value;
       $('pickKeywordClear').hidden = !pickState.keyword;
@@ -1704,6 +2008,12 @@
     if (state.q.trim()) triggerDeepShardSearch();
     const pid = new URLSearchParams(location.search).get('p');
     if (pid && BY_ID.has(pid)) openDetail(pid);
+
+    // 首屏渲染稳定后静默预热一批实拍与 Muse 封面，确保翻牌首帧零空白
+    setTimeout(() => {
+      syncVisibleGalleryImgs();
+      warmRollDeck(WORKS.filter((w) => w.isMuse && w.hasRealFrame), 10);
+    }, 800);
   }
 
   init();
