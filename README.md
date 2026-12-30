@@ -4,7 +4,7 @@
   </a>
   <h1>Video Prompt Hub</h1>
   <p><b>简体中文</b> · <a href="README.en.md">English</a></p>
-  <p><b>把好镜头，写成一句话 — 奇点造物所 AI 视频画面与提示词在线画廊</b></p>
+  <p><b>把好镜头，写成一句话 — 6,279 条 AI 视频画面与提示词在线画廊（Seedance 2.5 · Veo 3.1 · Sora 2 · Kling 4.0 · Muse Video · Hailuo · Wan 3.0）</b></p>
   <p>
     <a href="https://github.com/lukaizj/video-prompt-hub/stargazers"><img src="https://img.shields.io/github/stars/lukaizj/video-prompt-hub?style=flat-square&label=Stars&color=d2b483&labelColor=111110" alt="GitHub Stars"></a>
     <img src="https://img.shields.io/badge/Prompts-6%2C279-d2b483?style=flat-square&labelColor=111110" alt="6,279 Prompts">
@@ -29,6 +29,8 @@
     &nbsp;·&nbsp;
     <a href="#开放数据">开放数据</a>
     &nbsp;·&nbsp;
+    <a href="https://github.com/lukaizj/video-prompt-hub/releases">离线数据包 Release</a>
+    &nbsp;·&nbsp;
     <a href="#交流支持-contact">交流支持</a>
   </p>
 </div>
@@ -39,10 +41,14 @@
   </a>
 </p>
 
+<p align="center">
+  <img src="docs/samples.webp" alt="精选示例：Muse 古风大片 / 赛博霓虹 / 商业香氛分镜 / 深夜拉面广告" width="880">
+</p>
+
 <table align="center" width="100%">
   <tr>
     <th align="center" width="50%">独立 Muse 专区（377 条 · 14 方向）</th>
-    <th align="center" width="50%">详情参考图对比 &amp; 完整分镜提示词</th>
+    <th align="center" width="50%">详情参考图对比 &amp; AI 二创改写模板</th>
   </tr>
   <tr>
     <td align="center"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?view=muse"><img src="docs/preview-muse.webp" width="100%" alt="Muse 专区预览"></a></td>
@@ -51,7 +57,7 @@
 </table>
 
 <p align="center">
-  <img src="docs/preview-picker.webp" alt="3 秒 60fps 单卡聚光灯随机翻牌现场" width="880">
+  <img src="docs/demo-flip.webp" alt="3 秒 60fps 单卡聚光灯随机翻牌实时动图" width="880">
 </p>
 
 <p align="center">
@@ -68,7 +74,8 @@
 - **成片封面 vs 参考输入图对比 + 姐妹站图库联动**：自带实拍参考输入图的条目支持在详情舞台直接缩略图切换对比；全部 1,765 条图生视频/参考图配方自动提取参考图槽位（`Image 1` / `Picture 1`），并按题材一键跳转姐妹站 **[在线画廊 Prompt Gallery](https://lukaizj.github.io/prompt-gallery/)**（27,036 张 AI 图像）挑选配对首帧图。
 - **首屏秒开 + 分片按需缓存**：告别 15 MB 单体阻塞包，采用字典压缩首屏索引 `site/works.js` + 15 个按分类拆分的 `site/prompts/*.json` + 内容哈希 `Cache Storage` + `Service Worker`，复访零网络秒开。
 - **中英同义词全文检索 + 收藏导出**：按 `/` 快捷键直达搜索，内置 30+ 组视频中英同义词并自动并发检索引擎分片正文；支持 11 档标准画幅与 79 个模型组合筛选、本地收藏夹与一键导出 `.txt`、详情页 6 条缩略图相似推荐。
-- **3 秒单卡聚光灯随机翻牌（按 `R`）**：严格对齐 60fps `requestAnimationFrame` 锁帧曲线（前 2 秒匀速巡航 → 最后 1 秒急刹锁定），同时内置于**详情弹窗（原地再翻一张 / 回看）**与**全屏翻牌现场（6 大候选池 + 口味词 + 历史回溯）**。
+- **3 秒单卡聚光灯随机翻牌（按 `R`）**：严格对齐 60fps `requestAnimationFrame` 锁帧曲线 + 预解码 Canvas 零黑屏绘制（前 2 秒匀速巡航 → 最后 1 秒急刹锁定），同时内置于**详情弹窗（原地再翻一张 / 回看）**与**全屏翻牌现场（6 大候选池 + 口味词 + 历史回溯）**。
+- **一键「AI 二创改写」模板**：针对长分镜提示词难手动修改的痛点，详情页支持一键复制带导演指令的二创改写模板，直接发给 ChatGPT / Claude / Gemini 即可保留原片运镜与光影结构、秒换自己的产品或人物主体。
 
 ## 分类概览
 
@@ -114,6 +121,7 @@
 | [`data/catalog.csv`](data/catalog.csv) | 全量 6,279 条轻量目录清单（标题、分类、Muse 方向、模型、标准画幅、时长、参考图槽位），适合表格检索与统计 |
 | [`data/media.json`](data/media.json) | 6,279 张本地封面与 35 条真实参考输入图映射表 |
 | [`data/facets.json`](data/facets.json) | 分类、Muse 细分方向、79 个模型与 11 档标准画幅统计索引 |
+| [离线数据包 Release (`v0.3.1`)](https://github.com/lukaizj/video-prompt-hub/releases) | 打包好的全量提示词 JSON、15 类分片、CSV 目录清单与 SHA256 校验，一键下载离线使用 |
 
 完整字段说明见 [docs/data-schema.md](docs/data-schema.md)。
 

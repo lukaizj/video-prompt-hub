@@ -56,6 +56,10 @@
           </span>
           <small>27,036 张 AI 图像与参考图配对</small>
         </a>
+        <a class="side-star" href="https://github.com/lukaizj/video-prompt-hub" target="_blank" rel="noopener noreferrer">
+          <span>★ 开源免费 · 给项目点个 Star</span>
+          <span class="side-star__num" id="sideStarCount">↗</span>
+        </a>
         <button type="button" class="side-contact" data-open-contact="1">
           <span>公众号 / 加主理人微信</span>
           <span aria-hidden="true">→</span>
@@ -84,6 +88,11 @@
         </div>
 
         <div class="masthead__actions">
+          <a class="btn btn--ghost btn--sm masthead__star-link" href="https://github.com/lukaizj/video-prompt-hub" target="_blank" rel="noopener noreferrer" title="开源免费，觉得好用欢迎在 GitHub 点个 Star 支持持续更新">
+            <span class="star-ico" aria-hidden="true">★</span>
+            <span>Star</span>
+            <span class="star-count" id="headerStarCount"></span>
+          </a>
           <a class="btn btn--ghost btn--sm masthead__gallery-link" href="https://lukaizj.github.io/prompt-gallery/" target="_blank" rel="noopener noreferrer" title="姐妹站：27,036 张 AI 图像参考画廊">
             <span>在线画廊</span>
             <span class="arrow-accent" aria-hidden="true">↗</span>
@@ -300,6 +309,9 @@
         <div class="detail-modal__actions">
           <button type="button" class="btn btn--primary btn--sm detail-copy-all" id="detailCopyAllBtn">
             <span>复制完整提示词</span>
+          </button>
+          <button type="button" class="btn btn--secondary btn--sm" id="detailRemixBtn" title="复制带 AI 二创改写指令的提示词模板，发给 ChatGPT/Claude/Gemini 直接替换主体和场景">
+            <span>AI 二创改写</span>
           </button>
           <button type="button" class="btn btn--secondary btn--sm detail-reroll-btn" id="detailRerollBtn" title="在当前筛选池里 3 秒随机翻牌 (快捷键 R)">
             <span class="reroll-ico" aria-hidden="true">↻</span>

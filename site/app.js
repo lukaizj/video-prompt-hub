@@ -1606,17 +1606,79 @@
     updateDetailNavAndFav();
   }
 
+  let copyCountSession = 0;
+
   async function copyPromptById(id) {
     const item = BY_ID.get(id);
     if (!item) return;
     try {
       const full = await getFullPrompt(item);
       const ok = await copyText(buildFullCopyText(full) || item.excerpt);
-      showToast(ok ? `已复制《${item.title}》提示词` : '复制失败');
+      if (ok) {
+        copyCountSession++;
+        showToast(
+          copyCountSession === 1
+            ? `已复制《${item.title}》 · 觉得好用欢迎右上角点颗 ★`
+            : `已复制《${item.title}》提示词`,
+        );
+      } else {
+        showToast('复制失败');
+      }
     } catch {
       const ok = await copyText(item.excerpt);
       showToast(ok ? '已复制摘要' : '复制失败');
     }
+  }
+
+  async function copyRemixPromptById(id) {
+    const item = BY_ID.get(id);
+    if (!item) return;
+    try {
+      const full = await getFullPrompt(item);
+      const body = buildFullCopyText(full) || item.excerpt;
+      const tpl = [
+        '请你作为专业 AI 视频分镜导演，保留下面参考提示词的景别、运镜、光影质感与时间轴节奏，帮我把主体 / 场景 / 服装替换成我的新需求：',
+        '【在这里填入你的新主体或产品，例如：穿白色风衣的女孩 / 银色蓝牙耳机】',
+        '',
+        `目标模型：${item.models.join(' / ')} · 画幅：${item.aspect || item.aspectBucket || '16:9'}${typeof item.duration === 'number' ? ` · 时长：${item.duration}s` : ''}`,
+        '请输出：1) 改写后的中文分镜提示词；2) 可直接复制投喂的英文提示词。',
+        '',
+        '--- 原始参考提示词 ---',
+        body,
+      ].join('\n');
+      const ok = await copyText(tpl);
+      showToast(ok ? '已复制 AI 二创改写模板，直接发给 AI 替换主体即可' : '复制失败');
+    } catch {
+      showToast('复制失败');
+    }
+  }
+
+  function hydrateLiveStarCount() {
+    const cacheKey = 'vph:gh_stars:v1';
+    const applyCount = (n) => {
+      if (!Number.isFinite(n) || n <= 0) return;
+      const el1 = $('headerStarCount');
+      const el2 = $('sideStarCount');
+      if (el1) el1.textContent = fmt(n);
+      if (el2) el2.textContent = `${fmt(n)} ↗`;
+    };
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
+      if (cached && Date.now() - cached.ts < 600000) {
+        applyCount(cached.n);
+        return;
+      }
+    } catch {}
+    if (!/^https?:$/.test(location.protocol)) return;
+    fetch('https://api.github.com/repos/lukaizj/video-prompt-hub', { headers: { Accept: 'application/vnd.github+json' } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && typeof data.stargazers_count === 'number') {
+          applyCount(data.stargazers_count);
+          try { sessionStorage.setItem(cacheKey, JSON.stringify({ n: data.stargazers_count, ts: Date.now() })); } catch {}
+        }
+      })
+      .catch(() => {});
   }
 
   async function exportFavoritesTxt() {
@@ -1859,6 +1921,7 @@
       syncURL();
     });
     $('detailCopyAllBtn').addEventListener('click', () => { if (currentDetailId && !detailRolling) copyPromptById(currentDetailId); });
+    $('detailRemixBtn').addEventListener('click', () => { if (currentDetailId && !detailRolling) copyRemixPromptById(currentDetailId); });
     $('detailRerollBtn').addEventListener('click', () => { if (!detailRolling) rollDetailFlip(); });
     $('detailRollBackBtn').addEventListener('click', () => {
       if (detailRolling || detailRollHistory.length < 2) return;
@@ -2004,6 +2067,7 @@
     renderGallery();
     renderFormulaModal();
     bindEvents();
+    hydrateLiveStarCount();
 
     if (state.q.trim()) triggerDeepShardSearch();
     const pid = new URLSearchParams(location.search).get('p');

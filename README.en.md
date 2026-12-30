@@ -4,7 +4,7 @@
   </a>
   <h1>Video Prompt Hub</h1>
   <p><a href="README.md">简体中文</a> · <b>English</b></p>
-  <p><b>Turn great shots into words — a curated gallery of 6,279 AI video prompts &amp; visual frames</b></p>
+  <p><b>Turn great shots into words — 6,279 AI video prompts &amp; visual frames (Seedance 2.5 · Veo 3.1 · Sora 2 · Kling 4.0 · Muse Video · Hailuo · Wan 3.0)</b></p>
   <p>
     <a href="https://github.com/lukaizj/video-prompt-hub/stargazers"><img src="https://img.shields.io/github/stars/lukaizj/video-prompt-hub?style=flat-square&label=Stars&color=d2b483&labelColor=111110" alt="GitHub Stars"></a>
     <img src="https://img.shields.io/badge/Prompts-6%2C279-d2b483?style=flat-square&labelColor=111110" alt="6,279 Prompts">
@@ -29,6 +29,8 @@
     &nbsp;·&nbsp;
     <a href="#open-dataset">Open Dataset</a>
     &nbsp;·&nbsp;
+    <a href="https://github.com/lukaizj/video-prompt-hub/releases">Offline Dataset Release</a>
+    &nbsp;·&nbsp;
     <a href="#contact">Contact</a>
   </p>
 </div>
@@ -39,10 +41,14 @@
   </a>
 </p>
 
+<p align="center">
+  <img src="docs/samples.webp" alt="Sample Frames: Muse / Cyberpunk / Commercial Storyboard / Ramen Ad" width="880">
+</p>
+
 <table align="center" width="100%">
   <tr>
     <th align="center" width="50%">Dedicated Muse Studio (377 Prompts · 14 Tracks)</th>
-    <th align="center" width="50%">Reference Frame Switcher &amp; Full Prompt Inspector</th>
+    <th align="center" width="50%">Reference Frame Switcher &amp; One-Click AI Remix</th>
   </tr>
   <tr>
     <td align="center"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?view=muse"><img src="docs/preview-muse.webp" width="100%" alt="Muse Studio Preview"></a></td>
@@ -51,7 +57,7 @@
 </table>
 
 <p align="center">
-  <img src="docs/preview-picker.webp" alt="3-Second 60fps Spotlight Random Flip" width="880">
+  <img src="docs/demo-flip.webp" alt="3-Second 60fps Spotlight Random Flip Demo" width="880">
 </p>
 
 <p align="center">
@@ -68,7 +74,8 @@
 - **Reference-Image Comparison & Sister Gallery Pairing**: Prompts with bundled input reference frames let you toggle between output cover and input reference shots right in the darkroom stage; all 1,765 image-to-video recipes detect reference slots (`Image 1` / `Picture 1`) and link straight to matching categories in **[Prompt Gallery](https://lukaizj.github.io/prompt-gallery/)** (27,036 AI images).
 - **Fast First Paint & Sharded Offline Cache**: Replaces a 15 MB monolith with a compact dictionary-encoded `site/works.js` + 15 on-demand category shards (`site/prompts/*.json`) + `Cache Storage` + `Service Worker`.
 - **Bilingual Full-Text Search & Local Favorites**: Press `/` to search with 30+ Chinese–English video synonym groups, combine 11 normalized aspect ratios with 79 models, bookmark favorites locally, export `.txt` bundles, and browse 6 visual similar shots per item.
-- **3-Second Spotlight Random Flip (`R`)**: `requestAnimationFrame`-locked 60fps cruise-and-brake roulette available both inside the detail inspector (`Reroll` / `Back`) and in the full-screen flip console (6 pools + keyword flavor + history).
+- **3-Second Spotlight Random Flip (`R`)**: `requestAnimationFrame`-locked 60fps cruise-and-brake roulette with pre-decoded canvas rendering (zero blank frames), available both inside the detail inspector (`Reroll` / `Back`) and in the full-screen flip console (6 pools + keyword flavor + history).
+- **One-Click AI Remix Template**: Inside every prompt detail modal, copy a ready-to-paste director remix prompt to feed into ChatGPT / Claude / Gemini — preserving camera movement, lighting, and shot rhythm while swapping in your own product or subject.
 
 ## Categories
 
@@ -112,6 +119,7 @@
 | [`data/catalog.csv`](data/catalog.csv) | Lightweight 6,279-row catalog (title, category, Muse track, model, aspect, duration, ref slots) |
 | [`data/media.json`](data/media.json) | Cover and local reference-input image mappings |
 | [`data/facets.json`](data/facets.json) | Aggregated facet counts for categories, Muse tracks, models, and normalized aspects |
+| [Offline Dataset Release (`v0.3.1`)](https://github.com/lukaizj/video-prompt-hub/releases) | Bundled prompts JSON, 15 category exports, CSV catalog, and `SHA256SUMS.txt` |
 
 ## Run Locally
 
