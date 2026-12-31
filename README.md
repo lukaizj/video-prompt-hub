@@ -160,7 +160,8 @@ npm test           # 8 个数据与构建产物单元测试
 ## 交流支持 (Contact)
 
 > [!TIP]
-> 欢迎 [Issue](https://github.com/lukaizj/video-prompt-hub/issues) / PR 或点个 [Star](https://github.com/lukaizj/video-prompt-hub) 支持持续更新。
+> 欢迎 [Issue](https://github.com/lukaizj/video-prompt-hub/issues) / PR 或点个 [Star](https://github.com/lukaizj/video-prompt-hub) 支持持续更新。  
+> **商务合作 / 赞助**：站内赞助位、AI 工具推广合作、授权转载或私有化定制，请加主理人微信并备注 **`合作`**（非诚勿扰）。
 
 <table align="center" width="100%">
   <tr>
