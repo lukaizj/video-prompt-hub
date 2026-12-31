@@ -174,11 +174,11 @@ Curated for learning, research, and creative inspiration. Please verify applicab
 <br>
 <table align="center" width="100%">
   <tr>
-    <th align="center" width="50%">AI Tools WeChat Group</th>
+    <th align="center" width="50%">AI Tools WeChat Group (Group 2)</th>
     <th align="center" width="50%">Sponsor</th>
   </tr>
   <tr>
-    <td align="center"><img src="assets/wechat-group-0105.webp" width="160" alt="AI Tools WeChat Group" /></td>
+    <td align="center"><img src="assets/wechat-group-2-0107.webp" width="160" alt="AI Tools WeChat Group 2" /></td>
     <td align="center"><img src="assets/sponsor.png" width="160" alt="WeChat Sponsor" /></td>
   </tr>
   <tr>
