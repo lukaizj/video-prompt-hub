@@ -385,7 +385,7 @@ kbd {
   justify-content: space-between;
   gap: 8px;
   width: 100%;
-  padding: 5.5px 10px;
+  padding: 4.5px 10px;
   border: 0;
   border-radius: var(--r-sm);
   background: transparent;
@@ -448,34 +448,356 @@ kbd {
 .nav-item--muse.is-active::before { background: var(--led-on); }
 .nav-item--muse.is-active .nav-item__count { color: var(--led-on); }
 
+/* Floating Obsidian Glass Sidebar Dock (Matched with Prompt Gallery) */
+.side-dock {
+  margin-top: 14px;
+  padding: 14px 2px 4px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.side-dock-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0 6px 2px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  color: var(--fg-3);
+}
+.side-dock-head span:last-child { color: rgba(210, 180, 131, 0.72); }
+
+.dock-card {
+  --glow: 222, 191, 134;
+  --c-accent: #e6c98e;
+  --rim-hi: rgba(240, 218, 172, 0.38);
+  --rim-lo: rgba(255, 255, 255, 0.06);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 13px 13px 12px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  color: var(--fg);
+  text-decoration: none;
+  text-align: left;
+  overflow: hidden;
+  cursor: pointer;
+  background:
+    radial-gradient(115% 95% at 96% -8%, rgba(var(--glow), 0.17) 0%, rgba(var(--glow), 0.05) 38%, transparent 68%) padding-box,
+    linear-gradient(160deg, #1c1b19 0%, #131211 58%, #0e0d0c 100%) padding-box,
+    linear-gradient(145deg, var(--rim-hi) 0%, rgba(var(--glow), 0.16) 42%, var(--rim-lo) 100%) border-box;
+  box-shadow:
+    0 14px 28px -10px rgba(0, 0, 0, 0.84),
+    0 6px 12px -4px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), filter 0.28s var(--ease);
+}
+.dock-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  background: linear-gradient(118deg, transparent 24%, rgba(255, 255, 255, 0.09) 48%, transparent 72%);
+  transform: translateX(-35%);
+  transition: opacity 0.35s var(--ease), transform 0.55s var(--ease);
+}
+.dock-card:hover {
+  transform: translateY(-4px) scale(1.012);
+  box-shadow:
+    0 22px 38px -10px rgba(0, 0, 0, 0.92),
+    0 10px 22px -6px rgba(var(--glow), 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.30);
+}
+.dock-card:hover::after { opacity: 1; transform: translateX(35%); }
+.dock-card:active { transform: translateY(-1px) scale(0.998); }
+
+.dock-top { display: flex; align-items: center; gap: 8px; }
+.dock-ico {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  background: linear-gradient(160deg, rgba(var(--glow), 0.22), rgba(var(--glow), 0.07));
+  border: 1px solid rgba(var(--glow), 0.32);
+  color: var(--c-accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 10px -2px rgba(0, 0, 0, 0.55);
+}
+.dock-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #f6f4ef;
+}
+.dock-tag {
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.25;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: rgba(244, 242, 238, 0.66);
+}
+.dock-desc {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: rgba(235, 232, 226, 0.64);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dock-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+.dock-brand {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--c-accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.02em;
+  opacity: 0.92;
+}
+.dock-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3.5px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  color: #f3f0ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: transform 0.22s var(--ease), background 0.22s, border-color 0.22s, color 0.22s, box-shadow 0.22s;
+}
+.dock-card:hover .dock-go { transform: translateX(2px); }
+
+/* 1) 环球巴士 · 黑曜翡翠玻璃悬浮推广卡（GoingBus 官网 #01c6b4 品牌青绿 + 暗奢悬浮质感） */
+.dock-card.is-bus {
+  --glow: 1, 198, 180;
+  --c-accent: #5eead4;
+  --rim-hi: rgba(94, 234, 212, 0.58);
+  --rim-lo: rgba(1, 198, 180, 0.10);
+  background:
+    radial-gradient(125% 100% at 95% -12%, rgba(1, 198, 180, 0.30) 0%, rgba(1, 198, 180, 0.08) 42%, transparent 72%) padding-box,
+    radial-gradient(circle at 86% 152%, transparent 48px, rgba(1, 198, 180, 0.13) 49px, transparent 50px 66px, rgba(1, 198, 180, 0.08) 67px, transparent 68px) padding-box,
+    linear-gradient(160deg, #122422 0%, #0c1615 56%, #091010 100%) padding-box,
+    linear-gradient(140deg, rgba(110, 242, 224, 0.62) 0%, rgba(1, 198, 180, 0.28) 44%, rgba(1, 198, 180, 0.08) 100%) border-box;
+  box-shadow:
+    0 16px 32px -10px rgba(0, 0, 0, 0.88),
+    0 8px 20px -6px rgba(1, 198, 180, 0.18),
+    inset 0 1px 0 rgba(167, 249, 237, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.40);
+}
+.dock-card.is-bus:hover {
+  box-shadow:
+    0 24px 40px -10px rgba(0, 0, 0, 0.94),
+    0 12px 28px -6px rgba(1, 198, 180, 0.34),
+    inset 0 1px 0 rgba(167, 249, 237, 0.42),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.30);
+}
+.dock-card.is-bus .dock-ico {
+  background: linear-gradient(155deg, #19d8c5, #009e8f);
+  border-color: rgba(167, 249, 237, 0.48);
+  color: #03221e;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 14px -2px rgba(1, 198, 180, 0.42);
+}
+.dock-card.is-bus .dock-tag {
+  background: rgba(1, 198, 180, 0.14);
+  border-color: rgba(94, 234, 212, 0.34);
+  color: #8ff3e4;
+}
+.dock-card.is-bus .dock-desc { color: rgba(204, 244, 237, 0.78); }
+.dock-card.is-bus .dock-go {
+  background: linear-gradient(180deg, #19d8c5 0%, #01b8a7 100%);
+  border-color: rgba(167, 249, 237, 0.42);
+  color: #03221e;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 14px -2px rgba(1, 198, 180, 0.48);
+}
+.dock-card.is-bus:hover .dock-go {
+  background: linear-gradient(180deg, #33e6d4 0%, #09c8b6 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 6px 18px -2px rgba(1, 198, 180, 0.62);
+}
+
+/* 2) 在线画廊 · 深空冷钛银辉悬浮卡 */
+.dock-card.is-gallery {
+  --glow: 165, 180, 252;
+  --c-accent: #c7d2fe;
+  --rim-hi: rgba(199, 210, 254, 0.36);
+  --rim-lo: rgba(255, 255, 255, 0.05);
+  background:
+    radial-gradient(115% 95% at 96% -8%, rgba(148, 163, 255, 0.17) 0%, rgba(148, 163, 255, 0.05) 40%, transparent 70%) padding-box,
+    linear-gradient(160deg, #191b22 0%, #121318 58%, #0d0e12 100%) padding-box,
+    linear-gradient(145deg, rgba(199, 210, 254, 0.36) 0%, rgba(148, 163, 255, 0.14) 44%, rgba(255, 255, 255, 0.05) 100%) border-box;
+}
+.dock-card.is-gallery:hover .dock-go {
+  background: rgba(165, 180, 252, 0.18);
+  border-color: rgba(199, 210, 254, 0.44);
+  color: #eef2ff;
+}
+
+/* 3) 奇点造物所 · 液态香槟黑金悬浮卡 */
+.dock-card.is-gold {
+  --glow: 218, 186, 126;
+  --c-accent: #ead19c;
+  --rim-hi: rgba(238, 212, 160, 0.40);
+  --rim-lo: rgba(255, 255, 255, 0.05);
+  background:
+    radial-gradient(115% 95% at 96% -8%, rgba(218, 186, 126, 0.18) 0%, rgba(218, 186, 126, 0.05) 40%, transparent 70%) padding-box,
+    linear-gradient(160deg, #1e1b16 0%, #141210 58%, #0f0e0c 100%) padding-box,
+    linear-gradient(145deg, rgba(238, 212, 160, 0.40) 0%, rgba(218, 186, 126, 0.16) 44%, rgba(255, 255, 255, 0.05) 100%) border-box;
+}
+.dock-card.is-gold:hover .dock-go {
+  background: rgba(218, 186, 126, 0.20);
+  border-color: rgba(238, 212, 160, 0.48);
+  color: #fff4dc;
+}
+
+.ad-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1.5px 6px;
+  border-radius: 999px;
+  background: rgba(1, 198, 180, 0.14);
+  border: 1px solid rgba(94, 234, 212, 0.34);
+  color: #8ff3e4;
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+  flex: 0 0 auto;
+}
+
+/* Detail Modal Floating Contact & GoingBus Sponsor Cards */
+.detail-promo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+.panel-contact {
+  padding: 11px 13px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  background:
+    radial-gradient(110% 100% at 96% 0%, rgba(218, 186, 126, 0.14), transparent 65%) padding-box,
+    linear-gradient(160deg, #1d1a15 0%, #141210 65%, #0f0e0c 100%) padding-box,
+    linear-gradient(145deg, rgba(238, 212, 160, 0.34), rgba(255, 255, 255, 0.06)) border-box;
+  box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: #ead5ab;
+  font-size: 11.5px;
+  text-align: left;
+  transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease), color 0.2s;
+}
+.panel-contact:hover {
+  color: #fff3d6;
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 28px -8px rgba(0, 0, 0, 0.86),
+    0 6px 16px -6px rgba(218, 186, 126, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+.panel-sponsor {
+  position: relative;
+  padding: 12px 13px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background:
+    radial-gradient(120% 105% at 95% -10%, rgba(1, 198, 180, 0.28) 0%, rgba(1, 198, 180, 0.07) 44%, transparent 72%) padding-box,
+    linear-gradient(160deg, #122422 0%, #0c1615 58%, #091010 100%) padding-box,
+    linear-gradient(140deg, rgba(110, 242, 224, 0.56) 0%, rgba(1, 198, 180, 0.24) 48%, rgba(1, 198, 180, 0.08) 100%) border-box;
+  color: #ecfffb;
+  text-decoration: none;
+  box-shadow:
+    0 12px 26px -8px rgba(0, 0, 0, 0.82),
+    0 6px 16px -6px rgba(1, 198, 180, 0.18),
+    inset 0 1px 0 rgba(167, 249, 237, 0.24);
+  transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease);
+}
+.panel-sponsor:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 18px 34px -8px rgba(0, 0, 0, 0.90),
+    0 10px 24px -6px rgba(1, 198, 180, 0.34),
+    inset 0 1px 0 rgba(167, 249, 237, 0.38);
+}
+.panel-sponsor-l { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.panel-sponsor-t { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: #f5fffd; line-height: 1.25; }
+.panel-sponsor-s { font-size: 11px; color: rgba(196, 242, 234, 0.74); line-height: 1.3; }
+.panel-sponsor-r { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; white-space: nowrap; }
+.panel-sponsor-cta {
+  padding: 4.5px 11px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #19d8c5 0%, #01b8a7 100%);
+  color: #03221e;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 12px -2px rgba(1, 198, 180, 0.46);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.panel-sponsor:hover .panel-sponsor-cta {
+  background: linear-gradient(180deg, #33e6d4 0%, #09c8b6 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 6px 16px -2px rgba(1, 198, 180, 0.62);
+}
+.detail-modal.is-rolling .detail-promo-stack { display: none; }
+
 .sidebar__foot {
   flex: none;
-  padding: 12px 12px 14px;
+  padding: 10px 12px 12px;
   border-top: 1px solid var(--line);
   display: flex;
   flex-direction: column;
   gap: 8px;
   background: var(--side-bg);
 }
-
-.side-promo {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: linear-gradient(145deg, rgba(210, 180, 131, 0.08) 0%, #121210 100%);
-  border: 1px dotted var(--gold-line);
-  text-decoration: none;
-  transition: background-color 0.2s, border-color 0.2s, transform 0.2s var(--ease);
-}
-.side-promo:hover {
-  border-color: var(--gold);
-  transform: translateY(-1px);
-}
-.side-promo__top { display: flex; align-items: center; gap: 7px; font-size: 12px; }
-.side-promo__top strong { flex: 1; font-weight: 600; color: var(--fg); }
-.side-promo small { color: var(--fg-3); font-size: 10.5px; padding-left: 16px; }
 
 .side-star {
   display: flex;
