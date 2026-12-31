@@ -660,7 +660,57 @@
     Promise.all(Array.from({ length: Math.min(4, queue.length) }, worker));
   }
 
-  /* ---------------- URL State Sync ---------------- */
+  /* ---------------- URL State & History Stack ---------------- */
+  let detailPushDepth = 0;
+  let closingFromPopstate = false;
+
+  function isModifiedClick(e) {
+    return !!(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0);
+  }
+
+  function stateSignature() {
+    return JSON.stringify([
+      state.view,
+      state.museSub,
+      state.museRefOnly,
+      state.refMode,
+      state.model,
+      state.aspect,
+      state.q.trim(),
+      state.sort,
+    ]);
+  }
+
+  function buildSearchParams(overrides = {}) {
+    const view = overrides.view !== undefined ? overrides.view : state.view;
+    const museSub = overrides.museSub !== undefined ? overrides.museSub : state.museSub;
+    const museRefOnly = overrides.museRefOnly !== undefined ? overrides.museRefOnly : state.museRefOnly;
+    const refMode = overrides.refMode !== undefined ? overrides.refMode : state.refMode;
+    const model = overrides.model !== undefined ? overrides.model : state.model;
+    const aspect = overrides.aspect !== undefined ? overrides.aspect : state.aspect;
+    const q = (overrides.q !== undefined ? overrides.q : state.q).trim();
+    const sort = overrides.sort !== undefined ? overrides.sort : state.sort;
+    const p = overrides.p !== undefined ? overrides.p : currentDetailId;
+
+    const sp = new URLSearchParams();
+    if (view.startsWith('cat:')) sp.set('cat', view.slice(4));
+    else if (view !== 'all') sp.set('view', view);
+    if (view === 'muse' && museSub) sp.set('muse', museSub);
+    if (view === 'muse' && museRefOnly) sp.set('mref', '1');
+    if (view === 'ref' && refMode === 'local') sp.set('rmode', 'local');
+    if (model) sp.set('model', model);
+    if (aspect) sp.set('aspect', aspect);
+    if (q) sp.set('q', q);
+    if (sort && sort !== 'random') sp.set('sort', sort);
+    if (p) sp.set('p', p);
+    return sp;
+  }
+
+  function buildHref(overrides = {}) {
+    const qs = buildSearchParams(overrides).toString();
+    return './index.html' + (qs ? '?' + qs : '');
+  }
+
   function readURL() {
     const sp = new URLSearchParams(location.search);
     const cat = sp.get('cat') || '';
@@ -684,22 +734,19 @@
     state.sort = ['random', 'curated', 'duration-asc', 'duration-desc'].includes(s) ? s : 'random';
   }
 
-  function syncURL() {
+  function syncURL({ push = false } = {}) {
     try {
-      const sp = new URLSearchParams();
-      if (state.view.startsWith('cat:')) sp.set('cat', state.view.slice(4));
-      else if (state.view !== 'all') sp.set('view', state.view);
-      if (state.view === 'muse' && state.museSub) sp.set('muse', state.museSub);
-      if (state.view === 'muse' && state.museRefOnly) sp.set('mref', '1');
-      if (state.view === 'ref' && state.refMode === 'local') sp.set('rmode', 'local');
-      if (state.model) sp.set('model', state.model);
-      if (state.aspect) sp.set('aspect', state.aspect);
-      if (state.q.trim()) sp.set('q', state.q.trim());
-      if (state.sort !== 'random') sp.set('sort', state.sort);
-      if (currentDetailId) sp.set('p', currentDetailId);
-      const qs = sp.toString();
-      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
-    } catch {}
+      const qs = buildSearchParams().toString();
+      const next = location.pathname + (qs ? '?' + qs : '') + location.hash;
+      const cur = location.pathname + location.search + location.hash;
+      if (next === cur) return false;
+      const st = { vph: true, p: currentDetailId || null };
+      if (push) history.pushState(st, '', next);
+      else history.replaceState(st, '', next);
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   /* ---------------- Render: Clean Single-Source Sidebar ---------------- */
@@ -712,39 +759,41 @@
     ];
 
     $('viewNav').innerHTML = views
-      .map(
-        (v) =>
-          `<button type="button" class="nav-item${state.view === v.id ? ' is-active' : ''}${v.isMuse ? ' nav-item--muse' : ''}" data-view="${v.id}" aria-current="${state.view === v.id ? 'page' : 'false'}">
+      .map((v) => {
+        const href = buildHref({ view: v.id, museSub: '', museRefOnly: false, p: null });
+        return `<a class="nav-item${state.view === v.id ? ' is-active' : ''}${v.isMuse ? ' nav-item--muse' : ''}" href="${esc(href)}" data-view="${v.id}" aria-current="${state.view === v.id ? 'page' : 'false'}">
              <span class="nav-item__left">
                ${v.isMuse ? '<span class="led-dot" aria-hidden="true"></span>' : '<span class="nav-item__dot" aria-hidden="true"></span>'}
                <span class="nav-item__name">${esc(v.name)}</span>
              </span>
              <span class="nav-item__count">${fmt(v.count)}</span>
-           </button>`,
-      )
+           </a>`;
+      })
       .join('');
 
     $('catNav').innerHTML = CATS.map((c) => {
       const vid = `cat:${c.name}`;
       const active = state.view === vid;
-      return `<button type="button" class="nav-item${active ? ' is-active' : ''}" data-view="${esc(vid)}" aria-current="${active ? 'page' : 'false'}">
+      const href = buildHref({ view: vid, museSub: '', museRefOnly: false, p: null });
+      return `<a class="nav-item${active ? ' is-active' : ''}" href="${esc(href)}" data-view="${esc(vid)}" aria-current="${active ? 'page' : 'false'}">
                 <span class="nav-item__left">
                   <span class="nav-item__dot" aria-hidden="true"></span>
                   <span class="nav-item__name">${esc(c.name)}</span>
                 </span>
                 <span class="nav-item__count">${fmt(c.count)}</span>
-              </button>`;
+              </a>`;
     }).join('');
 
     const curActive = state.view === 'curated';
+    const curHref = buildHref({ view: 'curated', museSub: '', museRefOnly: false, p: null });
     $('curatedNav').innerHTML = `
-      <button type="button" class="nav-item${curActive ? ' is-active' : ''}" data-view="curated" aria-current="${curActive ? 'page' : 'false'}">
+      <a class="nav-item${curActive ? ' is-active' : ''}" href="${esc(curHref)}" data-view="curated" aria-current="${curActive ? 'page' : 'false'}">
         <span class="nav-item__left">
           <span class="nav-item__dot" aria-hidden="true"></span>
           <span class="nav-item__name">入门精校 · 精选原库</span>
         </span>
         <span class="nav-item__count">${fmt(CURATED_COUNT)}</span>
-      </button>`;
+      </a>`;
   }
 
   /* ---------------- Render: Masthead & Contextual Subbar ---------------- */
@@ -865,6 +914,7 @@
     if (item.hasLocalRef) tlBadges.push(`<span class="micro-tag micro-tag--ref">实图参考 ×${item.refImages.length}</span>`);
     else if (item.refSlots.length) tlBadges.push(`<span class="micro-tag micro-tag--slot">REF ×${item.refSlots.length}</span>`);
 
+    const itemHref = buildHref({ p: item.id });
     const el = document.createElement('article');
     el.className = 'shot-card';
     el.dataset.id = item.id;
@@ -872,21 +922,22 @@
       <div class="card-hover-ops">
         <button type="button" class="hover-op" data-copy-id="${esc(item.id)}" title="一键复制提示词">复制</button>
         <button type="button" class="hover-op${isFav ? ' is-fav' : ''}" data-fav-id="${esc(item.id)}" aria-pressed="${isFav}" title="${isFav ? '取消收藏' : '收藏'}">★</button>
+        <a class="hover-op hover-op--tab" href="${esc(itemHref)}" target="_blank" rel="noopener noreferrer" title="在新标签页打开" aria-label="在新标签页打开《${esc(item.title)}》">↗</a>
       </div>
-      <button type="button" class="shot-card__media" style="aspect-ratio:${ratio.toFixed(4)}" data-open-id="${esc(item.id)}" aria-label="查看《${esc(item.title)}》完整提示词">
+      <a class="shot-card__media" href="${esc(itemHref)}" style="aspect-ratio:${ratio.toFixed(4)}" data-open-id="${esc(item.id)}" aria-label="查看《${esc(item.title)}》完整提示词（按住 Cmd/Ctrl 或中键可新标签打开）">
         <img src="${esc(item.thumb || item.cover)}" alt="${esc(item.title)}" loading="lazy" decoding="async">
         <span class="shot-card__vignette" aria-hidden="true"></span>
         ${tlBadges.length ? `<div class="card-badge-tl">${tlBadges.join('')}</div>` : ''}
         <div class="card-badge-bl"><span class="shot-no-hover">NO. ${pad4(item.no)}</span></div>
         ${brTxt ? `<div class="card-badge-br"><span class="micro-tag micro-tag--spec">${esc(brTxt)}</span></div>` : ''}
-      </button>
-      <button type="button" class="shot-card__cap" data-open-id="${esc(item.id)}">
+      </a>
+      <a class="shot-card__cap" href="${esc(itemHref)}" data-open-id="${esc(item.id)}">
         <h3 class="shot-card__title">${esc(item.title)}</h3>
         <div class="shot-card__meta">
           <span class="shot-card__cat">${esc(metaLeft)}</span>
           <span class="shot-card__model">${esc(metaRight)}</span>
         </div>
-      </button>`;
+      </a>`;
     const imgEl = el.querySelector('.shot-card__media img');
     if (imgEl) {
       if (imgEl.complete && imgEl.naturalWidth > 0) cacheDecodedImg(item.id, imgEl);
@@ -1146,13 +1197,16 @@
     });
   }
 
-  async function openDetail(id, { preserveRollBanner = false } = {}) {
+  async function openDetail(id, { preserveRollBanner = false, push = true } = {}) {
     const item = BY_ID.get(id);
     if (!item) return;
     if (!preserveRollBanner) cancelDetailRoll();
     const seq = ++detailRequestSeq;
     currentDetailId = id;
     if (detailRollHistory.length === 0) detailRollHistory.push(id);
+
+    const openTabBtn = $('detailOpenTabBtn');
+    if (openTabBtn) openTabBtn.href = buildHref({ p: id });
 
     $('detailCodeLabel').textContent = `SHOT ${pad4(item.no)} // ${item.category}`;
     $('detailDots').innerHTML = dotWordmarkSVG(pad4(item.no));
@@ -1226,21 +1280,21 @@
         <a class="mini-btn" href="${esc(g.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">逛在线画廊「${esc(g.label)}」↗</a>`;
     }
 
-    // Similar shots with real thumbnails
+    // Similar shots with real thumbnails (semantic links for native new-tab + Back history)
     const sims = findSimilar(item, 6);
     $('detailSimilarWrap').hidden = sims.length === 0;
     $('detailSimilarGrid').innerHTML = sims
       .map(
         (s) =>
-          `<button type="button" class="sim-card" data-open-id="${esc(s.id)}">
+          `<a class="sim-card" href="${esc(buildHref({ p: s.id }))}" data-open-id="${esc(s.id)}">
              <img src="${esc(s.thumb || s.cover)}" alt="${esc(s.title)}" loading="lazy">
              <span>${esc(s.title)}</span>
-           </button>`,
+           </a>`,
       )
       .join('');
 
     $('detailTags').innerHTML = item.tags
-      .map((t) => `<button type="button" class="tag-btn" data-tag-search="${esc(t)}">#${esc(t)}</button>`)
+      .map((t) => `<a class="tag-btn" href="${esc(buildHref({ q: t, p: null }))}" data-tag-search="${esc(t)}">#${esc(t)}</a>`)
       .join('');
 
     $('detailZhBlock').hidden = true;
@@ -1254,7 +1308,11 @@
     const dlg = $('detailModal');
     if (!dlg.open) dlg.showModal();
     $('detailScroll').scrollTop = 0;
-    syncURL();
+    if (push) {
+      if (syncURL({ push: true })) detailPushDepth++;
+    } else {
+      syncURL({ push: false });
+    }
 
     try {
       const full = await getFullPrompt(item);
@@ -1715,12 +1773,12 @@
   }
 
   /* ---------------- State Update Pipeline ---------------- */
-  function applyChange({ resetLimit = true, searchShards = false, scrollTop = false } = {}) {
+  function applyChange({ resetLimit = true, searchShards = false, scrollTop = false, push = false } = {}) {
     if (resetLimit) state.limit = PAGE_SIZE;
     renderSidebar();
     renderMastheadAndSubbar();
     renderGallery();
-    syncURL();
+    syncURL({ push });
     if (searchShards) triggerDeepShardSearch();
     if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -1736,7 +1794,7 @@
     $('searchClearBtn').hidden = true;
     $('searchKbd').hidden = false;
     renderSelects();
-    applyChange({ resetLimit: true, searchShards: true });
+    applyChange({ resetLimit: true, searchShards: true, push: true });
   }
 
   /* ---------------- Events ---------------- */
@@ -1762,19 +1820,23 @@
       }
       const openBtn = e.target.closest('[data-open-id]');
       if (openBtn) {
-        openDetail(openBtn.dataset.openId);
+        if (isModifiedClick(e)) return; // Cmd/Ctrl/Shift/Middle click -> 原生新标签打开
+        e.preventDefault();
+        openDetail(openBtn.dataset.openId, { push: true });
       }
     });
 
-    // Sidebar navigation (single-source!)
+    // Sidebar navigation (single-source, supports Cmd/Ctrl/Middle click new tab + Back history)
     $('sidebar').addEventListener('click', (e) => {
       const nav = e.target.closest('[data-view]');
       if (!nav) return;
+      if (isModifiedClick(e)) return;
+      e.preventDefault();
       state.view = nav.dataset.view;
       state.museSub = '';
       state.museRefOnly = false;
       setSidebarOpen(false);
-      applyChange({ resetLimit: true, searchShards: !!state.q.trim(), scrollTop: true });
+      applyChange({ resetLimit: true, searchShards: !!state.q.trim(), scrollTop: true, push: true });
     });
 
     $('mobileMenuBtn').addEventListener('click', () => setSidebarOpen(true));
@@ -1819,12 +1881,12 @@
       $('searchInput').focus();
     });
 
-    $('aspectSelect').addEventListener('change', (e) => { state.aspect = e.target.value; applyChange(); });
-    $('modelSelect').addEventListener('change', (e) => { state.model = e.target.value; applyChange(); });
+    $('aspectSelect').addEventListener('change', (e) => { state.aspect = e.target.value; applyChange({ push: true }); });
+    $('modelSelect').addEventListener('change', (e) => { state.model = e.target.value; applyChange({ push: true }); });
     $('sortSelect').addEventListener('change', (e) => {
       state.sort = e.target.value;
       if (state.sort === 'random') state.seed = Math.floor(Math.random() * 1e9);
-      applyChange();
+      applyChange({ push: true });
     });
     $('shuffleBtn').addEventListener('click', () => {
       state.sort = 'random';
@@ -1837,15 +1899,15 @@
     // Contextual subbar events (Muse directions, Ref mode, Export fav)
     $('subbar').addEventListener('click', (e) => {
       const ms = e.target.closest('[data-muse-sub]');
-      if (ms) { state.museSub = ms.dataset.museSub; applyChange(); return; }
+      if (ms) { state.museSub = ms.dataset.museSub; applyChange({ push: true }); return; }
       const rm = e.target.closest('[data-ref-mode]');
-      if (rm) { state.refMode = rm.dataset.refMode; applyChange(); return; }
+      if (rm) { state.refMode = rm.dataset.refMode; applyChange({ push: true }); return; }
       if (e.target.closest('#exportFavBtn')) { exportFavoritesTxt(); }
     });
     $('subbar').addEventListener('change', (e) => {
       if (e.target.id === 'museRefOnlyCheck') {
         state.museRefOnly = e.target.checked;
-        applyChange();
+        applyChange({ push: true });
       }
     });
 
@@ -1897,12 +1959,18 @@
       }
       const tagBtn = e.target.closest('[data-tag-search]');
       if (tagBtn) {
+        if (isModifiedClick(e)) return;
+        e.preventDefault();
         const tag = tagBtn.dataset.tagSearch;
+        closingFromPopstate = true;
+        detailPushDepth = 0;
         detailDlg.close();
+        closingFromPopstate = false;
+        currentDetailId = null;
         state.q = tag;
         $('searchInput').value = tag;
         syncSearchIcons();
-        applyChange({ resetLimit: true, searchShards: true, scrollTop: true });
+        applyChange({ resetLimit: true, searchShards: true, scrollTop: true, push: true });
         return;
       }
       const partBtn = e.target.closest('[data-copy-part]');
@@ -1918,7 +1986,16 @@
     detailDlg.addEventListener('close', () => {
       cancelDetailRoll();
       currentDetailId = null;
-      syncURL();
+      if (closingFromPopstate) return;
+      if (detailPushDepth === 1) {
+        detailPushDepth = 0;
+        history.back();
+      } else if (detailPushDepth > 1) {
+        detailPushDepth = 0;
+        syncURL({ push: true });
+      } else {
+        syncURL({ push: false });
+      }
     });
     $('detailCopyAllBtn').addEventListener('click', () => { if (currentDetailId && !detailRolling) copyPromptById(currentDetailId); });
     $('detailRemixBtn').addEventListener('click', () => { if (currentDetailId && !detailRolling) copyRemixPromptById(currentDetailId); });
@@ -2037,18 +2114,32 @@
     window.addEventListener('scroll', () => { toTop.classList.toggle('is-visible', window.scrollY > 700); }, { passive: true });
     toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-    // Popstate full sync
+    // Popstate full sync (supports Back/Forward across detail modal, similar shots, and views without losing scroll)
     window.addEventListener('popstate', () => {
+      const prevSig = stateSignature();
       readURL();
-      $('searchInput').value = state.q;
-      syncSearchIcons();
-      renderSelects();
-      renderSidebar();
-      renderMastheadAndSubbar();
-      renderGallery();
+      const nextSig = stateSignature();
+      if (prevSig !== nextSig) {
+        $('searchInput').value = state.q;
+        syncSearchIcons();
+        renderSelects();
+        renderSidebar();
+        renderMastheadAndSubbar();
+        renderGallery();
+        if (state.q.trim()) triggerDeepShardSearch();
+      }
       const pid = new URLSearchParams(location.search).get('p');
-      if (pid && BY_ID.has(pid)) openDetail(pid);
-      else if (detailDlg.open) detailDlg.close();
+      if (pid && BY_ID.has(pid)) {
+        detailPushDepth = Math.max(0, detailPushDepth - 1);
+        openDetail(pid, { push: false });
+      } else if (detailDlg.open) {
+        closingFromPopstate = true;
+        detailPushDepth = 0;
+        detailDlg.close();
+        closingFromPopstate = false;
+      } else {
+        detailPushDepth = 0;
+      }
     });
   }
 
@@ -2071,7 +2162,7 @@
 
     if (state.q.trim()) triggerDeepShardSearch();
     const pid = new URLSearchParams(location.search).get('p');
-    if (pid && BY_ID.has(pid)) openDetail(pid);
+    if (pid && BY_ID.has(pid)) openDetail(pid, { push: false });
 
     // 首屏渲染稳定后静默预热一批实拍与 Muse 封面，确保翻牌首帧零空白
     setTimeout(() => {
