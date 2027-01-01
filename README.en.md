@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://lukaizj.github.io/video-prompt-hub/">
+  <a href="https://video.qidianforge.com/">
     <img src="assets/singularity-logo.png" alt="Singularity Video Prompt Hub" width="112">
   </a>
   <h1>Video Prompt Hub</h1>
@@ -14,18 +14,18 @@
     <a href="https://linux.do"><img src="https://img.shields.io/badge/LINUX%20DO-Community-F5B041.svg?style=flat-square&labelColor=111110" alt="LINUX DO" /></a>
   </p>
   <p>
-    <a href="https://lukaizj.github.io/video-prompt-hub/">
+    <a href="https://video.qidianforge.com/">
       <img src="https://img.shields.io/badge/Try%20Now-Open%20Video%20Prompt%20Gallery%20%E2%86%97-d2b483?style=for-the-badge&labelColor=111110" alt="Open Live Video Prompt Gallery">
     </a>
     &nbsp;
-    <a href="https://lukaizj.github.io/prompt-gallery/">
+    <a href="https://image.qidianforge.com/">
       <img src="https://img.shields.io/badge/Sister%20Site-Prompt%20Gallery%20(27%2C036%20Images)%20%E2%86%97-4fbf6a?style=for-the-badge&labelColor=111110" alt="Open Prompt Gallery">
     </a>
   </p>
   <p>
     <a href="#categories">Categories</a>
     &nbsp;·&nbsp;
-    <a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?view=muse">Muse Studio</a>
+    <a href="https://video.qidianforge.com/site/index.html?view=muse">Muse Studio</a>
     &nbsp;·&nbsp;
     <a href="#open-dataset">Open Dataset</a>
     &nbsp;·&nbsp;
@@ -36,7 +36,7 @@
 </div>
 
 <p align="center">
-  <a href="https://lukaizj.github.io/video-prompt-hub/">
+  <a href="https://video.qidianforge.com/">
     <img src="docs/preview.webp" alt="Video Prompt Hub Preview (Click to Open Live Gallery)" width="880">
   </a>
 </p>
@@ -51,7 +51,7 @@
     <th align="center" width="50%">Reference Frame Switcher &amp; One-Click AI Remix</th>
   </tr>
   <tr>
-    <td align="center"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?view=muse"><img src="docs/preview-muse.webp" width="100%" alt="Muse Studio Preview"></a></td>
+    <td align="center"><a href="https://video.qidianforge.com/site/index.html?view=muse"><img src="docs/preview-muse.webp" width="100%" alt="Muse Studio Preview"></a></td>
     <td align="center"><img src="docs/preview-detail.webp" width="100%" alt="Detail Inspector Preview"></td>
   </tr>
 </table>
@@ -71,7 +71,7 @@
 - **Darkroom Gallery Craft + Single-Source Navigation**: Obsidian darkroom aesthetic with a crisp left sidebar index and an immediate visual waterfall canvas on the right — zero stacked menu clutter.
 - **Zero-Reflow Natural Masonry**: Precomputes real pixel dimensions for all 6,279 frames at build time so 9:16 vertical Muse portraits and 16:9 widescreen cinema frames render uncropped with zero layout shift.
 - **Dedicated Muse Studio (377 Prompts · 14 Tracks)**: Unifies 329 Muse collection entries + 48 community Muse Video cases into 14 clean sub-tracks (Selfie Vlog, Boyfriend POV, Multi-Shot Beat Sync, Traditional Aesthetics, Fashion, Dance, Transitions, etc.) with a one-click reference-template filter.
-- **Reference-Image Comparison & Sister Gallery Pairing**: Prompts with bundled input reference frames let you toggle between output cover and input reference shots right in the darkroom stage; all 1,765 image-to-video recipes detect reference slots (`Image 1` / `Picture 1`) and link straight to matching categories in **[Prompt Gallery](https://lukaizj.github.io/prompt-gallery/)** (27,036 AI images).
+- **Reference-Image Comparison & Sister Gallery Pairing**: Prompts with bundled input reference frames let you toggle between output cover and input reference shots right in the darkroom stage; all 1,765 image-to-video recipes detect reference slots (`Image 1` / `Picture 1`) and link straight to matching categories in **[Prompt Gallery](https://image.qidianforge.com/)** (27,036 AI images).
 - **Fast First Paint & Sharded Offline Cache**: Replaces a 15 MB monolith with a compact dictionary-encoded `site/works.js` + 15 on-demand category shards (`site/prompts/*.json`) + `Cache Storage` + `Service Worker`.
 - **Bilingual Full-Text Search & Local Favorites**: Press `/` to search with 30+ Chinese–English video synonym groups, combine 11 normalized aspect ratios with 79 models, bookmark favorites locally, export `.txt` bundles, and browse 6 visual similar shots per item.
 - **3-Second Spotlight Random Flip (`R`)**: `requestAnimationFrame`-locked 60fps cruise-and-brake roulette with pre-decoded canvas rendering (zero blank frames), available both inside the detail inspector (`Reroll` / `Back`) and in the full-screen flip console (6 pools + keyword flavor + history).
@@ -83,30 +83,30 @@
 
 <table align="center" width="100%">
   <tr>
-    <td align="center" width="20%"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E7%94%B5%E5%BD%B1%E5%8F%99%E4%BA%8B"><b>Cinematic</b></a><br><sub>1,199</sub></td>
-    <td align="center" width="20%"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E5%8A%A8%E4%BD%9C%E7%89%B9%E6%95%88"><b>Action &amp; VFX</b></a><br><sub>937</sub></td>
-    <td align="center" width="20%"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E8%87%AA%E7%84%B6%E9%A3%8E%E5%85%89"><b>Nature</b></a><br><sub>747</sub></td>
-    <td align="center" width="20%"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E5%8F%A3%E6%92%AD%E8%AE%B2%E8%A7%A3"><b>Talking &amp; Explainer</b></a><br><sub>521</sub></td>
-    <td align="center" width="20%"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E4%BA%A7%E5%93%81%E5%B9%BF%E5%91%8A"><b>Product &amp; Commercial</b></a><br><sub>518</sub></td>
+    <td align="center" width="20%"><a href="https://video.qidianforge.com/site/index.html?cat=%E7%94%B5%E5%BD%B1%E5%8F%99%E4%BA%8B"><b>Cinematic</b></a><br><sub>1,199</sub></td>
+    <td align="center" width="20%"><a href="https://video.qidianforge.com/site/index.html?cat=%E5%8A%A8%E4%BD%9C%E7%89%B9%E6%95%88"><b>Action &amp; VFX</b></a><br><sub>937</sub></td>
+    <td align="center" width="20%"><a href="https://video.qidianforge.com/site/index.html?cat=%E8%87%AA%E7%84%B6%E9%A3%8E%E5%85%89"><b>Nature</b></a><br><sub>747</sub></td>
+    <td align="center" width="20%"><a href="https://video.qidianforge.com/site/index.html?cat=%E5%8F%A3%E6%92%AD%E8%AE%B2%E8%A7%A3"><b>Talking &amp; Explainer</b></a><br><sub>521</sub></td>
+    <td align="center" width="20%"><a href="https://video.qidianforge.com/site/index.html?cat=%E4%BA%A7%E5%93%81%E5%B9%BF%E5%91%8A"><b>Product &amp; Commercial</b></a><br><sub>518</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E7%94%9F%E6%B4%BB%20Vlog"><b>Life &amp; Vlog</b></a><br><sub>502</sub></td>
-    <td align="center"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E6%8A%BD%E8%B1%A1%E5%8A%A8%E6%95%88"><b>Abstract &amp; Motion</b></a><br><sub>340</sub></td>
-    <td align="center"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E5%88%9B%E6%84%8F%E7%A4%BE%E4%BA%A4"><b>Viral &amp; Social</b></a><br><sub>319</sub></td>
-    <td align="center"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E9%9F%B3%E4%B9%90%E8%88%9E%E8%B9%88"><b>Music &amp; Dance</b></a><br><sub>313</sub></td>
-    <td align="center"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E6%B8%B8%E6%88%8F%E8%A7%92%E8%89%B2"><b>Game &amp; Character</b></a><br><sub>229</sub></td>
+    <td align="center"><a href="https://video.qidianforge.com/site/index.html?cat=%E7%94%9F%E6%B4%BB%20Vlog"><b>Life &amp; Vlog</b></a><br><sub>502</sub></td>
+    <td align="center"><a href="https://video.qidianforge.com/site/index.html?cat=%E6%8A%BD%E8%B1%A1%E5%8A%A8%E6%95%88"><b>Abstract &amp; Motion</b></a><br><sub>340</sub></td>
+    <td align="center"><a href="https://video.qidianforge.com/site/index.html?cat=%E5%88%9B%E6%84%8F%E7%A4%BE%E4%BA%A4"><b>Viral &amp; Social</b></a><br><sub>319</sub></td>
+    <td align="center"><a href="https://video.qidianforge.com/site/index.html?cat=%E9%9F%B3%E4%B9%90%E8%88%9E%E8%B9%88"><b>Music &amp; Dance</b></a><br><sub>313</sub></td>
+    <td align="center"><a href="https://video.qidianforge.com/site/index.html?cat=%E6%B8%B8%E6%88%8F%E8%A7%92%E8%89%B2"><b>Game &amp; Character</b></a><br><sub>229</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E5%8A%A8%E6%BC%AB%E5%B9%BB%E6%83%B3"><b>Anime &amp; Fantasy</b></a><br><sub>225</sub></td>
-    <td align="center"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E5%8E%86%E5%8F%B2%E7%BA%AA%E5%AE%9E"><b>History &amp; Doc</b></a><br><sub>182</sub></td>
-    <td align="center"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E4%BA%BA%E5%83%8F%E6%97%B6%E5%B0%9A"><b>Portrait &amp; Fashion</b></a><br><sub>117</sub></td>
-    <td align="center"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E8%A7%86%E9%A2%91%E7%BC%96%E8%BE%91"><b>Editing &amp; Remix</b></a><br><sub>104</sub></td>
-    <td align="center"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E5%9F%8E%E5%B8%82%E5%BB%BA%E7%AD%91"><b>City &amp; Architecture</b></a><br><sub>26</sub></td>
+    <td align="center"><a href="https://video.qidianforge.com/site/index.html?cat=%E5%8A%A8%E6%BC%AB%E5%B9%BB%E6%83%B3"><b>Anime &amp; Fantasy</b></a><br><sub>225</sub></td>
+    <td align="center"><a href="https://video.qidianforge.com/site/index.html?cat=%E5%8E%86%E5%8F%B2%E7%BA%AA%E5%AE%9E"><b>History &amp; Doc</b></a><br><sub>182</sub></td>
+    <td align="center"><a href="https://video.qidianforge.com/site/index.html?cat=%E4%BA%BA%E5%83%8F%E6%97%B6%E5%B0%9A"><b>Portrait &amp; Fashion</b></a><br><sub>117</sub></td>
+    <td align="center"><a href="https://video.qidianforge.com/site/index.html?cat=%E8%A7%86%E9%A2%91%E7%BC%96%E8%BE%91"><b>Editing &amp; Remix</b></a><br><sub>104</sub></td>
+    <td align="center"><a href="https://video.qidianforge.com/site/index.html?cat=%E5%9F%8E%E5%B8%82%E5%BB%BA%E7%AD%91"><b>City &amp; Architecture</b></a><br><sub>26</sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?view=muse"><b>★ Muse Studio ↗</b></a> <sub>377 · 14 Tracks</sub></td>
-    <td align="center" colspan="2"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?view=ref"><b>Reference-Image Recipes ↗</b></a> <sub>1,765</sub></td>
-    <td align="center"><a href="https://lukaizj.github.io/video-prompt-hub/"><b>Browse All ↗</b></a> <sub>6,279</sub></td>
+    <td align="center" colspan="2"><a href="https://video.qidianforge.com/site/index.html?view=muse"><b>★ Muse Studio ↗</b></a> <sub>377 · 14 Tracks</sub></td>
+    <td align="center" colspan="2"><a href="https://video.qidianforge.com/site/index.html?view=ref"><b>Reference-Image Recipes ↗</b></a> <sub>1,765</sub></td>
+    <td align="center"><a href="https://video.qidianforge.com/"><b>Browse All ↗</b></a> <sub>6,279</sub></td>
   </tr>
 </table>
 
@@ -143,7 +143,7 @@ npm test
 
 ## Companion Projects
 
-- **[Prompt Gallery](https://github.com/lukaizj/prompt-gallery)** ![Stars](https://img.shields.io/github/stars/lukaizj/prompt-gallery?style=flat-square&color=d2b483&labelColor=111110) — 27,036 AI images & copy-ready prompts ([Live Gallery ↗](https://lukaizj.github.io/prompt-gallery/)).
+- **[Prompt Gallery](https://github.com/lukaizj/prompt-gallery)** ![Stars](https://img.shields.io/github/stars/lukaizj/prompt-gallery?style=flat-square&color=d2b483&labelColor=111110) — 27,036 AI images & copy-ready prompts ([Live Gallery ↗](https://image.qidianforge.com/)).
 - **[gzh-article-pipeline](https://github.com/lukaizj/gzh-article-pipeline)** ![Stars](https://img.shields.io/github/stars/lukaizj/gzh-article-pipeline?style=flat-square&color=d2b483&labelColor=111110) — End-to-end WeChat Official Account AI publishing Skill.
 - **[NVPUSA](https://github.com/lukaizj/nvpusa)** ![Stars](https://img.shields.io/github/stars/lukaizj/nvpusa?style=flat-square&color=4fbf6a&labelColor=111110) — Darkroom contact-sheet aesthetic inspiration & local static archive.
 

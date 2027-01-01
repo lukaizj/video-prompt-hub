@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://lukaizj.github.io/video-prompt-hub/">
+  <a href="https://video.qidianforge.com/">
     <img src="assets/singularity-logo.png" alt="奇点造物所 Video Prompt Hub" width="112">
   </a>
   <h1>Video Prompt Hub</h1>
@@ -14,18 +14,18 @@
     <a href="https://linux.do"><img src="https://img.shields.io/badge/LINUX%20DO-%E5%BC%80%E6%BA%90%E7%A4%BE%E5%8C%BA-F5B041.svg?style=flat-square&labelColor=111110" alt="LINUX DO" /></a>
   </p>
   <p>
-    <a href="https://lukaizj.github.io/video-prompt-hub/">
+    <a href="https://video.qidianforge.com/">
       <img src="https://img.shields.io/badge/%E7%AB%8B%E5%8D%B3%E4%BD%93%E9%AA%8C-%E6%89%93%E5%BC%80%E8%A7%86%E9%A2%91%E6%8F%90%E7%A4%BA%E8%AF%8D%E7%94%BB%E5%BB%8A%20%E2%86%97-d2b483?style=for-the-badge&labelColor=111110" alt="打开在线视频提示词画廊">
     </a>
     &nbsp;
-    <a href="https://lukaizj.github.io/prompt-gallery/">
+    <a href="https://image.qidianforge.com/">
       <img src="https://img.shields.io/badge/%E5%A7%90%E5%A6%B9%E7%AB%99-%E5%9B%BE%E5%83%8F%E5%9C%A8%E7%BA%BF%E7%94%BB%E5%BB%8A%2027%2C036%20%E5%BC%A0%20%E2%86%97-4fbf6a?style=for-the-badge&labelColor=111110" alt="打开姐妹站 Prompt Gallery">
     </a>
   </p>
   <p>
     <a href="#分类概览">分类直达</a>
     &nbsp;·&nbsp;
-    <a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?view=muse">Muse 专区</a>
+    <a href="https://video.qidianforge.com/site/index.html?view=muse">Muse 专区</a>
     &nbsp;·&nbsp;
     <a href="#开放数据">开放数据</a>
     &nbsp;·&nbsp;
@@ -36,7 +36,7 @@
 </div>
 
 <p align="center">
-  <a href="https://lukaizj.github.io/video-prompt-hub/">
+  <a href="https://video.qidianforge.com/">
     <img src="docs/preview.webp" alt="Video Prompt Hub 暗房画廊界面预览（点击进入在线画廊）" width="880">
   </a>
 </p>
@@ -51,7 +51,7 @@
     <th align="center" width="50%">详情参考图对比 &amp; AI 二创改写模板</th>
   </tr>
   <tr>
-    <td align="center"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?view=muse"><img src="docs/preview-muse.webp" width="100%" alt="Muse 专区预览"></a></td>
+    <td align="center"><a href="https://video.qidianforge.com/site/index.html?view=muse"><img src="docs/preview-muse.webp" width="100%" alt="Muse 专区预览"></a></td>
     <td align="center"><img src="docs/preview-detail.webp" width="100%" alt="详情页成片封面与参考图切换预览"></td>
   </tr>
 </table>
@@ -71,7 +71,7 @@
 - **暗房画廊级视觉 + 左侧单一清晰索引**：深曜石暗房美学搭配左侧单列频道/分类索引，右侧开屏即满屏真实视频画面；零冗余堆叠菜单，桌面端一屏看全 15 大分类，移动端抽屉优雅收纳。
 - **不裁脸、零跳动的自然比例瀑布流**：构建期预计算全部 6,279 张本地封面的真实像素宽高，最短列自适应排布——9:16 竖屏 Muse 人像完整竖显不裁脸，16:9 / 4:3 电影大片自然横显，默认优先展示实拍画面，支持触底自动续载与一键「↻ 换一批」。
 - **独立 Muse 专区（377 条 · 14 个清晰方向）**：整合全部 329 条 Muse 专题精选与 48 条案例库 Muse Video 实测，清洗合并重复碎片子类为 14 个方向（自拍 / Vlog、男友 POV、多镜头卡点、古风 / 东方美学、时尚人像、舞蹈 / 动作、变装等），支持一键只看参考图模板。
-- **成片封面 vs 参考输入图对比 + 姐妹站图库联动**：自带实拍参考输入图的条目支持在详情舞台直接缩略图切换对比；全部 1,765 条图生视频/参考图配方自动提取参考图槽位（`Image 1` / `Picture 1`），并按题材一键跳转姐妹站 **[在线画廊 Prompt Gallery](https://lukaizj.github.io/prompt-gallery/)**（27,036 张 AI 图像）挑选配对首帧图。
+- **成片封面 vs 参考输入图对比 + 姐妹站图库联动**：自带实拍参考输入图的条目支持在详情舞台直接缩略图切换对比；全部 1,765 条图生视频/参考图配方自动提取参考图槽位（`Image 1` / `Picture 1`），并按题材一键跳转姐妹站 **[在线画廊 Prompt Gallery](https://image.qidianforge.com/)**（27,036 张 AI 图像）挑选配对首帧图。
 - **首屏秒开 + 分片按需缓存**：告别 15 MB 单体阻塞包，采用字典压缩首屏索引 `site/works.js` + 15 个按分类拆分的 `site/prompts/*.json` + 内容哈希 `Cache Storage` + `Service Worker`，复访零网络秒开。
 - **中英同义词全文检索 + 收藏导出**：按 `/` 快捷键直达搜索，内置 30+ 组视频中英同义词并自动并发检索引擎分片正文；支持 11 档标准画幅与 79 个模型组合筛选、本地收藏夹与一键导出 `.txt`、详情页 6 条缩略图相似推荐。
 - **3 秒单卡聚光灯随机翻牌（按 `R`）**：严格对齐 60fps `requestAnimationFrame` 锁帧曲线 + 预解码 Canvas 零黑屏绘制（前 2 秒匀速巡航 → 最后 1 秒急刹锁定），同时内置于**详情弹窗（原地再翻一张 / 回看）**与**全屏翻牌现场（6 大候选池 + 口味词 + 历史回溯）**。
@@ -83,30 +83,30 @@
 
 <table align="center" width="100%">
   <tr>
-    <td align="center" width="20%"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E7%94%B5%E5%BD%B1%E5%8F%99%E4%BA%8B"><b>电影叙事</b></a><br><sub>1,199</sub></td>
-    <td align="center" width="20%"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E5%8A%A8%E4%BD%9C%E7%89%B9%E6%95%88"><b>动作特效</b></a><br><sub>937</sub></td>
-    <td align="center" width="20%"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E8%87%AA%E7%84%B6%E9%A3%8E%E5%85%89"><b>自然风光</b></a><br><sub>747</sub></td>
-    <td align="center" width="20%"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E5%8F%A3%E6%92%AD%E8%AE%B2%E8%A7%A3"><b>口播讲解</b></a><br><sub>521</sub></td>
-    <td align="center" width="20%"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E4%BA%A7%E5%93%81%E5%B9%BF%E5%91%8A"><b>产品广告</b></a><br><sub>518</sub></td>
+    <td align="center" width="20%"><a href="https://video.qidianforge.com/site/index.html?cat=%E7%94%B5%E5%BD%B1%E5%8F%99%E4%BA%8B"><b>电影叙事</b></a><br><sub>1,199</sub></td>
+    <td align="center" width="20%"><a href="https://video.qidianforge.com/site/index.html?cat=%E5%8A%A8%E4%BD%9C%E7%89%B9%E6%95%88"><b>动作特效</b></a><br><sub>937</sub></td>
+    <td align="center" width="20%"><a href="https://video.qidianforge.com/site/index.html?cat=%E8%87%AA%E7%84%B6%E9%A3%8E%E5%85%89"><b>自然风光</b></a><br><sub>747</sub></td>
+    <td align="center" width="20%"><a href="https://video.qidianforge.com/site/index.html?cat=%E5%8F%A3%E6%92%AD%E8%AE%B2%E8%A7%A3"><b>口播讲解</b></a><br><sub>521</sub></td>
+    <td align="center" width="20%"><a href="https://video.qidianforge.com/site/index.html?cat=%E4%BA%A7%E5%93%81%E5%B9%BF%E5%91%8A"><b>产品广告</b></a><br><sub>518</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E7%94%9F%E6%B4%BB%20Vlog"><b>生活 Vlog</b></a><br><sub>502</sub></td>
-    <td align="center"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E6%8A%BD%E8%B1%A1%E5%8A%A8%E6%95%88"><b>抽象动效</b></a><br><sub>340</sub></td>
-    <td align="center"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E5%88%9B%E6%84%8F%E7%A4%BE%E4%BA%A4"><b>创意社交</b></a><br><sub>319</sub></td>
-    <td align="center"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E9%9F%B3%E4%B9%90%E8%88%9E%E8%B9%88"><b>音乐舞蹈</b></a><br><sub>313</sub></td>
-    <td align="center"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E6%B8%B8%E6%88%8F%E8%A7%92%E8%89%B2"><b>游戏角色</b></a><br><sub>229</sub></td>
+    <td align="center"><a href="https://video.qidianforge.com/site/index.html?cat=%E7%94%9F%E6%B4%BB%20Vlog"><b>生活 Vlog</b></a><br><sub>502</sub></td>
+    <td align="center"><a href="https://video.qidianforge.com/site/index.html?cat=%E6%8A%BD%E8%B1%A1%E5%8A%A8%E6%95%88"><b>抽象动效</b></a><br><sub>340</sub></td>
+    <td align="center"><a href="https://video.qidianforge.com/site/index.html?cat=%E5%88%9B%E6%84%8F%E7%A4%BE%E4%BA%A4"><b>创意社交</b></a><br><sub>319</sub></td>
+    <td align="center"><a href="https://video.qidianforge.com/site/index.html?cat=%E9%9F%B3%E4%B9%90%E8%88%9E%E8%B9%88"><b>音乐舞蹈</b></a><br><sub>313</sub></td>
+    <td align="center"><a href="https://video.qidianforge.com/site/index.html?cat=%E6%B8%B8%E6%88%8F%E8%A7%92%E8%89%B2"><b>游戏角色</b></a><br><sub>229</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E5%8A%A8%E6%BC%AB%E5%B9%BB%E6%83%B3"><b>动漫幻想</b></a><br><sub>225</sub></td>
-    <td align="center"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E5%8E%86%E5%8F%B2%E7%BA%AA%E5%AE%9E"><b>历史纪实</b></a><br><sub>182</sub></td>
-    <td align="center"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E4%BA%BA%E5%83%8F%E6%97%B6%E5%B0%9A"><b>人像时尚</b></a><br><sub>117</sub></td>
-    <td align="center"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E8%A7%86%E9%A2%91%E7%BC%96%E8%BE%91"><b>视频编辑</b></a><br><sub>104</sub></td>
-    <td align="center"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?cat=%E5%9F%8E%E5%B8%82%E5%BB%BA%E7%AD%91"><b>城市建筑</b></a><br><sub>26</sub></td>
+    <td align="center"><a href="https://video.qidianforge.com/site/index.html?cat=%E5%8A%A8%E6%BC%AB%E5%B9%BB%E6%83%B3"><b>动漫幻想</b></a><br><sub>225</sub></td>
+    <td align="center"><a href="https://video.qidianforge.com/site/index.html?cat=%E5%8E%86%E5%8F%B2%E7%BA%AA%E5%AE%9E"><b>历史纪实</b></a><br><sub>182</sub></td>
+    <td align="center"><a href="https://video.qidianforge.com/site/index.html?cat=%E4%BA%BA%E5%83%8F%E6%97%B6%E5%B0%9A"><b>人像时尚</b></a><br><sub>117</sub></td>
+    <td align="center"><a href="https://video.qidianforge.com/site/index.html?cat=%E8%A7%86%E9%A2%91%E7%BC%96%E8%BE%91"><b>视频编辑</b></a><br><sub>104</sub></td>
+    <td align="center"><a href="https://video.qidianforge.com/site/index.html?cat=%E5%9F%8E%E5%B8%82%E5%BB%BA%E7%AD%91"><b>城市建筑</b></a><br><sub>26</sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?view=muse"><b>★ Muse 独立专区 ↗</b></a> <sub>377 条 · 14 方向</sub></td>
-    <td align="center" colspan="2"><a href="https://lukaizj.github.io/video-prompt-hub/site/index.html?view=ref"><b>含参考图配方 ↗</b></a> <sub>1,765 条</sub></td>
-    <td align="center"><a href="https://lukaizj.github.io/video-prompt-hub/"><b>浏览全部 ↗</b></a> <sub>6,279</sub></td>
+    <td align="center" colspan="2"><a href="https://video.qidianforge.com/site/index.html?view=muse"><b>★ Muse 独立专区 ↗</b></a> <sub>377 条 · 14 方向</sub></td>
+    <td align="center" colspan="2"><a href="https://video.qidianforge.com/site/index.html?view=ref"><b>含参考图配方 ↗</b></a> <sub>1,765 条</sub></td>
+    <td align="center"><a href="https://video.qidianforge.com/"><b>浏览全部 ↗</b></a> <sub>6,279</sub></td>
   </tr>
 </table>
 
@@ -147,7 +147,7 @@ npm test           # 8 个数据与构建产物单元测试
 
 ## 同作者开源
 
-- **[Prompt Gallery · 在线画廊](https://github.com/lukaizj/prompt-gallery)** ![Stars](https://img.shields.io/github/stars/lukaizj/prompt-gallery?style=flat-square&color=d2b483&labelColor=111110) — 27,036 条 AI 图像与完整提示词在线画廊（[立即打开 ↗](https://lukaizj.github.io/prompt-gallery/)），可直接作为本库图生视频的参考图来源。
+- **[Prompt Gallery · 在线画廊](https://github.com/lukaizj/prompt-gallery)** ![Stars](https://img.shields.io/github/stars/lukaizj/prompt-gallery?style=flat-square&color=d2b483&labelColor=111110) — 27,036 条 AI 图像与完整提示词在线画廊（[立即打开 ↗](https://image.qidianforge.com/)），可直接作为本库图生视频的参考图来源。
 - **[gzh-article-pipeline](https://github.com/lukaizj/gzh-article-pipeline)** ![Stars](https://img.shields.io/github/stars/lukaizj/gzh-article-pipeline?style=flat-square&color=d2b483&labelColor=111110) — 微信公众号 AI 全自动写稿、封面配图、质检排版与草稿箱推送闭环 Skill。
 - **[女菩萨 NVPUSA](https://github.com/lukaizj/nvpusa)** ![Stars](https://img.shields.io/github/stars/lukaizj/nvpusa?style=flat-square&color=4fbf6a&labelColor=111110) — 暗房点阵联系表美学灵感来源，本地静态档案与盲盒抽选工具。
 
