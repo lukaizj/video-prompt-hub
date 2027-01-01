@@ -1914,6 +1914,7 @@ kbd {
    -------------------------------------------------------------------------- */
 
 @media (max-width: 980px) {
+  .masthead__hub-link { display: none; }
   .app-shell { grid-template-columns: 1fr; }
   .sidebar {
     position: fixed;
