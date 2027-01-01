@@ -37,7 +37,7 @@
 
   const BY_ID = new Map(WORKS.map((w) => [w.id, w]));
   const CAT_BY_NAME = new Map(CATS.map((c) => [c.name, c]));
-  const GALLERY_BASE = META.galleryUrl || 'https://lukaizj.github.io/prompt-gallery/';
+  const GALLERY_BASE = META.galleryUrl || 'https://image.qidianforge.com/';
   const CURATED_COUNT = WORKS.filter((w) => w.collection === '精选原库').length;
   const LOCAL_REF_COUNT = WORKS.filter((w) => w.hasLocalRef).length;
 

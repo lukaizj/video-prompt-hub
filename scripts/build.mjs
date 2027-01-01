@@ -253,7 +253,7 @@ const meta = {
   withRealFrame: rows.filter((r) => (r[14] & 32) !== 0).length,
   withMedia: stats.withMedia,
   modelCount: modelsSummary.length,
-  galleryUrl: 'https://lukaizj.github.io/prompt-gallery/',
+  galleryUrl: 'https://image.qidianforge.com/',
   galleryRepo: 'https://github.com/lukaizj/prompt-gallery',
 };
 
