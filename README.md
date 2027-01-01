@@ -14,6 +14,10 @@
     <a href="https://linux.do"><img src="https://img.shields.io/badge/LINUX%20DO-%E5%BC%80%E6%BA%90%E7%A4%BE%E5%8C%BA-F5B041.svg?style=flat-square&labelColor=111110" alt="LINUX DO" /></a>
   </p>
   <p>
+    <a href="https://qidianforge.com/">
+      <img src="https://img.shields.io/badge/%E5%A5%87%E7%82%B9%E9%80%A0%E7%89%A9%E6%89%80-qidianforge.com%20%E2%86%97-383834?style=for-the-badge&labelColor=111110" alt="奇点造物所工作站主页">
+    </a>
+    &nbsp;
     <a href="https://video.qidianforge.com/">
       <img src="https://img.shields.io/badge/%E7%AB%8B%E5%8D%B3%E4%BD%93%E9%AA%8C-%E6%89%93%E5%BC%80%E8%A7%86%E9%A2%91%E6%8F%90%E7%A4%BA%E8%AF%8D%E7%94%BB%E5%BB%8A%20%E2%86%97-d2b483?style=for-the-badge&labelColor=111110" alt="打开在线视频提示词画廊">
     </a>
@@ -23,6 +27,8 @@
     </a>
   </p>
   <p>
+    <a href="https://qidianforge.com/">工作站主页</a>
+    &nbsp;·&nbsp;
     <a href="#分类概览">分类直达</a>
     &nbsp;·&nbsp;
     <a href="https://video.qidianforge.com/site/index.html?view=muse">Muse 专区</a>
