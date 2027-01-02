@@ -597,7 +597,7 @@
     });
 
     if (state.sort === 'newest') {
-      list.sort((a, b) => (b.isRecent ? 1 : 0) - (a.isRecent ? 1 : 0) || b.no - a.no);
+      list.sort((a, b) => (b.isRecent ? 1 : 0) - (a.isRecent ? 1 : 0) || (state.view === 'recent' ? a.no - b.no : b.no - a.no));
     } else if (state.sort === 'duration-asc') {
       list.sort((a, b) => {
         const da = typeof a.duration === 'number' ? a.duration : Number.POSITIVE_INFINITY;
@@ -617,11 +617,8 @@
       } else {
         list.sort((a, b) => (b.hasRealFrame ? 1 : 0) - (a.hasRealFrame ? 1 : 0) || a.no - b.no);
       }
-    } else if (state.view === 'recent') {
-      // 最近更新视图默认按收录次序展示（精选亮点排最前）
-      list.sort((a, b) => a.no - b.no);
     } else {
-      // 默认随机漫游：真实视频截图始终优先在前，避免首屏出现纯文字占位图
+      // 随机漫游：真实视频截图始终优先在前，避免首屏出现纯文字占位图
       list.sort((a, b) => {
         if (state.view !== 'curated') {
           const rf = (b.hasRealFrame ? 1 : 0) - (a.hasRealFrame ? 1 : 0);
@@ -741,8 +738,10 @@
     state.model = sp.get('model') || '';
     state.aspect = sp.get('aspect') || '';
     state.q = sp.get('q') || '';
-    const s = sp.get('sort') || 'random';
-    state.sort = ['random', 'newest', 'curated', 'duration-asc', 'duration-desc'].includes(s) ? s : 'random';
+    const s = sp.get('sort') || '';
+    state.sort = ['random', 'newest', 'curated', 'duration-asc', 'duration-desc'].includes(s)
+      ? s
+      : (state.view === 'recent' ? 'newest' : 'random');
   }
 
   function syncURL({ push = false } = {}) {
@@ -1878,9 +1877,18 @@
       if (!nav) return;
       if (isModifiedClick(e)) return;
       e.preventDefault();
+      const prevView = state.view;
       state.view = nav.dataset.view;
       state.museSub = '';
       state.museRefOnly = false;
+      if (prevView === 'recent' && state.view !== 'recent') {
+        state.model = '';
+        if (state.sort === 'newest') state.sort = 'random';
+      } else if (state.view === 'recent' && prevView !== 'recent') {
+        state.model = '';
+        state.sort = 'newest';
+      }
+      renderSelects();
       setSidebarOpen(false);
       applyChange({ resetLimit: true, searchShards: !!state.q.trim(), scrollTop: true, push: true });
     });

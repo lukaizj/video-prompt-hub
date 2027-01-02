@@ -360,11 +360,18 @@ self.addEventListener('fetch', (e) => {
 `;
 fs.writeFileSync(path.join(siteDir, 'sw.js'), swJs, 'utf8');
 
-// 4) 若 site/index.html 存在，自动同步 works.js?v=<hash>
+// 4) 若 site/index.html 存在，自动同步 works.js / app.js / styles.css 内容哈希（防 CDN 与浏览器旧缓存）
 const siteIndexPath = path.join(siteDir, 'index.html');
 if (fs.existsSync(siteIndexPath)) {
+  const appPath = path.join(siteDir, 'app.js');
+  const cssPath = path.join(siteDir, 'styles.css');
+  const appVer = fs.existsSync(appPath) ? shortHash(fs.readFileSync(appPath, 'utf8')) : worksVer;
+  const cssVer = fs.existsSync(cssPath) ? shortHash(fs.readFileSync(cssPath, 'utf8')) : worksVer;
   const html = fs.readFileSync(siteIndexPath, 'utf8');
-  const updated = html.replace(/src="\.\/works\.js(?:\?v=[a-f0-9]+)?"/g, `src="./works.js?v=${worksVer}"`);
+  const updated = html
+    .replace(/src="\.\/works\.js(?:\?v=[a-f0-9]+)?"/g, `src="./works.js?v=${worksVer}"`)
+    .replace(/src="\.\/app\.js(?:\?v=[a-f0-9]+)?"/g, `src="./app.js?v=${appVer}"`)
+    .replace(/href="\.\/styles\.css(?:\?v=[a-f0-9]+)?"/g, `href="./styles.css?v=${cssVer}"`);
   if (updated !== html) fs.writeFileSync(siteIndexPath, updated, 'utf8');
 }
 
