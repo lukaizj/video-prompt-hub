@@ -182,7 +182,7 @@ const rows = prompts.map((p, i) => {
   const imgW = imgInfo.w;
   const imgH = imgInfo.h;
 
-  // flags bitmask: 1=featured, 2=hasZh, 4=hasNeg, 8=hasCamera/Light/Audio, 16=isMuse, 32=hasRealFrame, 64=hasLocalRefImages
+  // flags bitmask: 1=featured, 2=hasZh, 4=hasNeg, 8=hasCamera/Light/Audio, 16=isMuse, 32=hasRealFrame, 64=hasLocalRefImages, 128=isRecent
   let flags = 0;
   if (p.featured) flags |= 1;
   if (p.promptZh) flags |= 2;
@@ -192,6 +192,7 @@ const rows = prompts.map((p, i) => {
   // 真实视频帧与文字占位图区分（占位图普遍 < 8.8KB）
   if (cover && p.collection !== '精选原库' && (imgInfo.size === 0 || imgInfo.size >= 8800)) flags |= 32;
   if (refImages && refImages.length) flags |= 64;
+  if (stats.latestAddedAt && p.addedAt === stats.latestAddedAt) flags |= 128;
 
   const row = [
     p.id,                                                            // 0: id
@@ -244,7 +245,9 @@ const meta = {
   zhName: '视频提示词档案',
   tagline: '把好镜头，写成一句话。',
   version: promptsFile.version || 2,
-  updatedAt: promptsFile.updatedAt || '2026-12-29',
+  updatedAt: promptsFile.updatedAt || '2027-01-02',
+  latestAddedAt: stats.latestAddedAt || promptsFile.updatedAt || '2027-01-02',
+  recentCount: stats.recentCount || 0,
   total: stats.total,
   featured: stats.featured,
   museTotal: stats.museTotal,
@@ -309,6 +312,7 @@ const worksBody =
   '      isMuse: !!(f & 16),\n' +
   '      hasRealFrame: !!(f & 32),\n' +
   '      hasLocalRef: !!(f & 64),\n' +
+  '      isRecent: !!(f & 128),\n' +
   '      excerpt: row[15] || "",\n' +
   '      refSlots: row[16] || [],\n' +
   '      cover: cover,\n' +
@@ -393,6 +397,8 @@ fs.writeFileSync(path.join(root, 'data', 'catalog.csv'), '\ufeff' + csvLines.joi
 
 const facets = {
   updatedAt: promptsFile.updatedAt,
+  latestAddedAt: stats.latestAddedAt || promptsFile.updatedAt,
+  recentCount: stats.recentCount || 0,
   total: stats.total,
   featured: stats.featured,
   museTotal: stats.museTotal,

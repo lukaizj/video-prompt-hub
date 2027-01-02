@@ -3,14 +3,14 @@
     "name": "电影叙事",
     "slug": "cine",
     "en": "Cinematic",
-    "count": 1199,
+    "count": 1200,
     "file": "cine.json"
   },
   {
     "name": "动作特效",
     "slug": "action",
     "en": "Action & VFX",
-    "count": 937,
+    "count": 938,
     "file": "action.json"
   },
   {
@@ -45,28 +45,28 @@
     "name": "动漫幻想",
     "slug": "fant",
     "en": "Anime & Fantasy",
-    "count": 225,
+    "count": 258,
     "file": "fant.json"
   },
   {
     "name": "抽象动效",
     "slug": "abs",
     "en": "Abstract & Motion",
-    "count": 340,
+    "count": 379,
     "file": "abs.json"
   },
   {
     "name": "生活 Vlog",
     "slug": "life",
     "en": "Life & Vlog",
-    "count": 502,
+    "count": 503,
     "file": "life.json"
   },
   {
     "name": "口播讲解",
     "slug": "talk",
     "en": "Talking & Explainer",
-    "count": 521,
+    "count": 546,
     "file": "talk.json"
   },
   {
@@ -94,7 +94,7 @@
     "name": "创意社交",
     "slug": "social",
     "en": "Viral & Social",
-    "count": 319,
+    "count": 339,
     "file": "social.json"
   },
   {

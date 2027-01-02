@@ -1,24 +1,26 @@
 {
-  "updatedAt": "2026-12-29",
-  "total": 6279,
+  "updatedAt": "2027-01-02",
+  "latestAddedAt": "2027-01-02",
+  "recentCount": 120,
+  "total": 6399,
   "featured": 8,
   "museTotal": 377,
-  "refImageNeeded": 1765,
+  "refImageNeeded": 1766,
   "withLocalRef": 35,
-  "withRealFrame": 5031,
-  "withMedia": 6279,
+  "withRealFrame": 5120,
+  "withMedia": 6399,
   "categories": [
     {
       "name": "电影叙事",
       "slug": "cine",
       "en": "Cinematic",
-      "count": 1199
+      "count": 1200
     },
     {
       "name": "动作特效",
       "slug": "action",
       "en": "Action & VFX",
-      "count": 937
+      "count": 938
     },
     {
       "name": "人像时尚",
@@ -48,25 +50,25 @@
       "name": "动漫幻想",
       "slug": "fant",
       "en": "Anime & Fantasy",
-      "count": 225
+      "count": 258
     },
     {
       "name": "抽象动效",
       "slug": "abs",
       "en": "Abstract & Motion",
-      "count": 340
+      "count": 379
     },
     {
       "name": "生活 Vlog",
       "slug": "life",
       "en": "Life & Vlog",
-      "count": 502
+      "count": 503
     },
     {
       "name": "口播讲解",
       "slug": "talk",
       "en": "Talking & Explainer",
-      "count": 521
+      "count": 546
     },
     {
       "name": "音乐舞蹈",
@@ -90,7 +92,7 @@
       "name": "创意社交",
       "slug": "social",
       "en": "Viral & Social",
-      "count": 319
+      "count": 339
     },
     {
       "name": "视频编辑",
@@ -113,7 +115,7 @@
     {
       "name": "视频案例库",
       "slug": "cases",
-      "count": 5902
+      "count": 6022
     }
   ],
   "museSubs": [
@@ -212,6 +214,10 @@
       "count": 115
     },
     {
+      "name": "Opus 5.5",
+      "count": 115
+    },
+    {
       "name": "Kling",
       "count": 68
     },
@@ -257,7 +263,7 @@
     },
     {
       "name": "Grok Imagine",
-      "count": 19
+      "count": 22
     },
     {
       "name": "P-Video",
@@ -472,11 +478,19 @@
       "count": 1
     },
     {
+      "name": "GPT-6.3 Astra",
+      "count": 1
+    },
+    {
       "name": "Higgsfield Cinema Studio",
       "count": 1
     },
     {
       "name": "Kandinsky Video",
+      "count": 1
+    },
+    {
+      "name": "Kling 4.5",
       "count": 1
     },
     {
@@ -495,15 +509,15 @@
   "aspectBuckets": [
     {
       "name": "16:9",
-      "count": 3650
+      "count": 3737
     },
     {
       "name": "9:16",
-      "count": 711
+      "count": 727
     },
     {
       "name": "1:1",
-      "count": 374
+      "count": 381
     },
     {
       "name": "4:5",
@@ -511,7 +525,7 @@
     },
     {
       "name": "4:3",
-      "count": 127
+      "count": 132
     },
     {
       "name": "21:9",
@@ -523,7 +537,7 @@
     },
     {
       "name": "3:4",
-      "count": 93
+      "count": 98
     },
     {
       "name": "2:3",
@@ -541,6 +555,6 @@
   "duration": {
     "min": 0.3,
     "max": 732.3,
-    "avg": 40.7
+    "avg": 40
   }
 }

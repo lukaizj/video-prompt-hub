@@ -149,10 +149,15 @@ export function summarize(data) {
     const ov = mediaItems[p.id] || {};
     return Boolean(p.cover || ov.cover || (Array.isArray(p.refImages) && p.refImages.length) || (Array.isArray(ov.refImages) && ov.refImages.length));
   }).length;
+  const addedDates = prompts.map((p) => p.addedAt).filter((d) => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
+  const latestAddedAt = addedDates.length ? addedDates[addedDates.length - 1] : (data.promptsFile.updatedAt || '');
+  const recentCount = latestAddedAt ? prompts.filter((p) => p.addedAt === latestAddedAt).length : 0;
 
   return {
     total: prompts.length,
     featured: prompts.filter((p) => p.featured === true).length,
+    recentCount,
+    latestAddedAt,
     museTotal: musePrompts.length,
     museSubs: countBy((p) => normalizeMuseSub(p)),
     refImageNeeded: refPrompts.length,
@@ -229,6 +234,9 @@ export function validateAll(data) {
     if (p.promptZh && !CJK_RE.test(p.promptZh)) err(`${where}: promptZh 不含中文`);
     if ('cover' in p && p.cover !== '' && typeof p.cover !== 'string') err(`${where}: cover 应为字符串`);
     if ('thumb' in p && p.thumb !== '' && typeof p.thumb !== 'string') err(`${where}: thumb 应为字符串`);
+    if ('addedAt' in p && p.addedAt !== '' && (typeof p.addedAt !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(p.addedAt))) {
+      err(`${where}: addedAt 应为 YYYY-MM-DD`);
+    }
     if ('refImages' in p && (!Array.isArray(p.refImages) || p.refImages.some((x) => typeof x !== 'string'))) {
       err(`${where}: refImages 应为字符串数组`);
     }

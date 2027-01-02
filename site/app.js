@@ -40,6 +40,9 @@
   const GALLERY_BASE = META.galleryUrl || 'https://image.qidianforge.com/';
   const CURATED_COUNT = WORKS.filter((w) => w.collection === '精选原库').length;
   const LOCAL_REF_COUNT = WORKS.filter((w) => w.hasLocalRef).length;
+  const RECENT_COUNT = WORKS.filter((w) => w.isRecent).length;
+  const LATEST_DATE = META.latestAddedAt || META.updatedAt || '';
+  const LATEST_SHORT = LATEST_DATE ? LATEST_DATE.slice(5) : '';
 
   /* ---------------- Dot-Matrix SVG (Archive Numbers & Empty State) ---------------- */
   const GLYPHS = {
@@ -567,7 +570,9 @@
     const tokenGroups = qRaw ? qRaw.split(/\s+/).filter(Boolean).map(expandToken) : [];
 
     const list = WORKS.filter((w) => {
-      if (state.view === 'muse') {
+      if (state.view === 'recent') {
+        if (!w.isRecent) return false;
+      } else if (state.view === 'muse') {
         if (!w.isMuse) return false;
         if (state.museSub && w.museSub !== state.museSub) return false;
         if (state.museRefOnly && w.refSlots.length === 0 && !w.hasLocalRef) return false;
@@ -591,7 +596,9 @@
       return true;
     });
 
-    if (state.sort === 'duration-asc') {
+    if (state.sort === 'newest') {
+      list.sort((a, b) => (b.isRecent ? 1 : 0) - (a.isRecent ? 1 : 0) || b.no - a.no);
+    } else if (state.sort === 'duration-asc') {
       list.sort((a, b) => {
         const da = typeof a.duration === 'number' ? a.duration : Number.POSITIVE_INFINITY;
         const db = typeof b.duration === 'number' ? b.duration : Number.POSITIVE_INFINITY;
@@ -610,6 +617,9 @@
       } else {
         list.sort((a, b) => (b.hasRealFrame ? 1 : 0) - (a.hasRealFrame ? 1 : 0) || a.no - b.no);
       }
+    } else if (state.view === 'recent') {
+      // 最近更新视图默认按收录次序展示（精选亮点排最前）
+      list.sort((a, b) => a.no - b.no);
     } else {
       // 默认随机漫游：真实视频截图始终优先在前，避免首屏出现纯文字占位图
       list.sort((a, b) => {
@@ -718,6 +728,7 @@
     const muse = sp.get('muse') || '';
 
     if (cat && CAT_BY_NAME.has(cat)) state.view = `cat:${cat}`;
+    else if (scope === 'recent') state.view = 'recent';
     else if (scope === 'muse' || muse) state.view = 'muse';
     else if (scope === 'ref') state.view = 'ref';
     else if (scope === 'fav' || sp.get('fav') === '1') state.view = 'fav';
@@ -731,7 +742,7 @@
     state.aspect = sp.get('aspect') || '';
     state.q = sp.get('q') || '';
     const s = sp.get('sort') || 'random';
-    state.sort = ['random', 'curated', 'duration-asc', 'duration-desc'].includes(s) ? s : 'random';
+    state.sort = ['random', 'newest', 'curated', 'duration-asc', 'duration-desc'].includes(s) ? s : 'random';
   }
 
   function syncURL({ push = false } = {}) {
@@ -753,6 +764,7 @@
   function renderSidebar() {
     const views = [
       { id: 'all', name: '全部画面', count: WORKS.length },
+      ...(RECENT_COUNT > 0 ? [{ id: 'recent', name: '最近更新', count: RECENT_COUNT, isRecent: true }] : []),
       { id: 'muse', name: 'Muse 专区', count: META.museTotal, isMuse: true },
       { id: 'ref', name: '含参考图', count: META.refImageNeeded },
       { id: 'fav', name: '我的收藏', count: favorites.size },
@@ -761,12 +773,20 @@
     $('viewNav').innerHTML = views
       .map((v) => {
         const href = buildHref({ view: v.id, museSub: '', museRefOnly: false, p: null });
-        return `<a class="nav-item${state.view === v.id ? ' is-active' : ''}${v.isMuse ? ' nav-item--muse' : ''}" href="${esc(href)}" data-view="${v.id}" aria-current="${state.view === v.id ? 'page' : 'false'}">
+        const cls = v.isMuse ? ' nav-item--muse' : v.isRecent ? ' nav-item--recent' : '';
+        const dotHtml = v.isMuse
+          ? '<span class="led-dot" aria-hidden="true"></span>'
+          : v.isRecent
+            ? '<span class="recent-dot" aria-hidden="true"></span>'
+            : '<span class="nav-item__dot" aria-hidden="true"></span>';
+        const countLabel = v.isRecent ? `+${fmt(v.count)}` : fmt(v.count);
+        return `<a class="nav-item${state.view === v.id ? ' is-active' : ''}${cls}" href="${esc(href)}" data-view="${v.id}" aria-current="${state.view === v.id ? 'page' : 'false'}">
              <span class="nav-item__left">
-               ${v.isMuse ? '<span class="led-dot" aria-hidden="true"></span>' : '<span class="nav-item__dot" aria-hidden="true"></span>'}
+               ${dotHtml}
                <span class="nav-item__name">${esc(v.name)}</span>
+               ${v.isRecent && LATEST_SHORT ? `<span class="nav-item__date">${esc(LATEST_SHORT)}</span>` : ''}
              </span>
-             <span class="nav-item__count">${fmt(v.count)}</span>
+             <span class="nav-item__count">${countLabel}</span>
            </a>`;
       })
       .join('');
@@ -804,7 +824,13 @@
     let desc = `${fmt(WORKS.length)} 条带真实画面的视频提示词，按原片画幅自然排布，悬停一键复制、点击看完整分镜。`;
     let count = WORKS.length;
 
-    if (state.view === 'muse') {
+    if (state.view === 'recent') {
+      kicker = `NEW // LATEST UPDATE · ${LATEST_DATE || 'FRESH'}`;
+      title = '最近更新';
+      titleEn = 'Fresh';
+      desc = `${LATEST_DATE || '本期'} 最新入库 ${fmt(RECENT_COUNT)} 条带实拍封面的视频提示词，涵盖 Kling 4.5、GPT-6.3 Astra、Grok 与 Opus 5.5。`;
+      count = RECENT_COUNT;
+    } else if (state.view === 'muse') {
       kicker = '02 // MUSE VIDEO DEDICATED';
       title = 'Muse 专区';
       titleEn = 'Studio';
@@ -845,7 +871,26 @@
 
     // Contextual subbar — ONLY shown when active view actually needs sub-controls!
     const subbar = $('subbar');
-    if (state.view === 'muse') {
+    if (state.view === 'recent') {
+      subbar.hidden = false;
+      const mCounts = new Map();
+      for (const w of WORKS) {
+        if (!w.isRecent) continue;
+        for (const m of w.models) mCounts.set(m, (mCounts.get(m) || 0) + 1);
+      }
+      const chips = [
+        { name: '', label: `全部新增 (${LATEST_SHORT || 'NEW'})`, count: RECENT_COUNT },
+        ...[...mCounts.entries()].sort((a, b) => b[1] - a[1]).map(([name, c]) => ({ name, label: name, count: c })),
+      ];
+      subbar.innerHTML = chips
+        .map(
+          (c) =>
+            `<button type="button" class="sub-pill${state.model === c.name ? ' is-active' : ''}" data-recent-model="${esc(c.name)}">
+               <span>${esc(c.label)}</span><b>${fmt(c.count)}</b>
+             </button>`,
+        )
+        .join('');
+    } else if (state.view === 'muse') {
       subbar.hidden = false;
       const chips = [
         { name: '', label: '全部 Muse', count: META.museTotal },
@@ -892,7 +937,7 @@
       ASPECT_BUCKETS.map((a) => `<option value="${esc(a.name)}">${esc(a.name)}（${fmt(a.count)}）</option>`).join('');
 
     $('modelSelect').innerHTML =
-      '<option value="">全部模型（79）</option>' +
+      `<option value="">全部模型（${MODELS.length}）</option>` +
       MODELS.map((m) => `<option value="${esc(m.name)}">${esc(m.name)}（${fmt(m.count)}）</option>`).join('');
 
     $('aspectSelect').value = state.aspect;
@@ -910,6 +955,7 @@
     const metaRight = item.models[0] || '';
 
     const tlBadges = [];
+    if (item.isRecent) tlBadges.push('<span class="micro-tag micro-tag--new">NEW</span>');
     if (item.isMuse && state.view !== 'muse') tlBadges.push('<span class="micro-tag micro-tag--muse"><span class="led-dot" aria-hidden="true"></span>MUSE</span>');
     if (item.hasLocalRef) tlBadges.push(`<span class="micro-tag micro-tag--ref">实图参考 ×${item.refImages.length}</span>`);
     else if (item.refSlots.length) tlBadges.push(`<span class="micro-tag micro-tag--slot">REF ×${item.refSlots.length}</span>`);
@@ -1898,6 +1944,13 @@
 
     // Contextual subbar events (Muse directions, Ref mode, Export fav)
     $('subbar').addEventListener('click', (e) => {
+      const recM = e.target.closest('[data-recent-model]');
+      if (recM) {
+        state.model = recM.dataset.recentModel;
+        $('modelSelect').value = state.model;
+        applyChange({ push: true });
+        return;
+      }
       const ms = e.target.closest('[data-muse-sub]');
       if (ms) { state.museSub = ms.dataset.museSub; applyChange({ push: true }); return; }
       const rm = e.target.closest('[data-ref-mode]');
